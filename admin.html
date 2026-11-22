@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel — TechBridge</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="admin.css">
+    <link rel="icon" href="pic/logo.jpg">
+</head>
+<body>
+
+    <!-- Login Screen -->
+    <div id="login-screen" class="login-wrapper">
+        <div class="login-card">
+            <div class="login-brand">
+                <img src="pic/logo.jpg" alt="TechBridge Logo">
+                <h1>TechBridge Admin</h1>
+                <p>Arizalarni boshqarish paneliga kiring</p>
+            </div>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="admin-login">Login</label>
+                    <input id="admin-login" type="text" class="form-control" placeholder="admin" required>
+                </div>
+                <div class="form-group">
+                    <label for="admin-password">Parol</label>
+                    <input id="admin-password" type="password" class="form-control" placeholder="••••••••" required>
+                </div>
+                <p id="login-error" class="error-text hidden">Login yoki parol noto'g'ri!</p>
+                <button type="submit" class="btn btn-primary btn-block">Kirish</button>
+            </form>
+            <a href="index.html" class="back-link"><i class="fas fa-arrow-left"></i> Asosiy saytga qaytish</a>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div id="dashboard" class="dashboard hidden">
+        <header class="topbar">
+            <div class="topbar-left">
+                <img src="pic/logo.jpg" alt="Logo" class="topbar-logo">
+                <div>
+                    <h2>TechBridge Admin</h2>
+                    <span id="storage-mode-badge" class="mode-badge">Lokal rejim</span>
+                </div>
+            </div>
+            <div class="topbar-right">
+                <a href="index.html" class="btn btn-ghost" title="Asosiy sayt"><i class="fas fa-globe"></i> <span>Sayt</span></a>
+                <button id="refresh-btn" class="btn btn-ghost" title="Yangilash"><i class="fas fa-rotate-right"></i> <span>Yangilash</span></button>
+                <button id="export-btn" class="btn btn-success" title="Excel (CSV) yuklab olish"><i class="fas fa-file-csv"></i> <span>Excel</span></button>
+                <button id="admin-theme-toggle" class="icon-btn" title="Mavzuni o'zgartirish"><i class="fas fa-moon"></i></button>
+                <button id="logout-btn" class="btn btn-danger-soft" title="Chiqish"><i class="fas fa-right-from-bracket"></i> <span>Chiqish</span></button>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- Stats Cards -->
+            <section class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon bg-blue"><i class="fas fa-users"></i></div>
+                    <div>
+                        <span class="stat-label">Jami arizalar</span>
+                        <h3 id="stat-total">0</h3>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon bg-amber"><i class="fas fa-bell"></i></div>
+                    <div>
+                        <span class="stat-label">Yangi arizalar</span>
+                        <h3 id="stat-new">0</h3>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon bg-indigo"><i class="fas fa-location-dot"></i></div>
+                    <div>
+                        <span class="stat-label">Yakkabog' filiali</span>
+                        <h3 id="stat-yakkabog">0</h3>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon bg-cyan"><i class="fas fa-location-dot"></i></div>
+                    <div>
+                        <span class="stat-label">Chiroqchi filiali</span>
+                        <h3 id="stat-chiroqchi">0</h3>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Filters -->
+            <section class="toolbar">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input id="search-input" type="text" placeholder="Ism, telefon yoki kurs bo'yicha qidirish...">
+                </div>
+                <div class="filter-controls">
+                    <select id="filter-branch" class="select-input">
+                        <option value="all">Barcha filiallar</option>
+                        <option value="yakkabog">Yakkabog' filiali</option>
+                        <option value="chiroqchi">Chiroqchi filiali</option>
+                    </select>
+                    <select id="filter-status" class="select-input">
+                        <option value="all">Barcha holatlar</option>
+                        <option value="new">Yangi</option>
+                        <option value="contacted">Bog'lanildi</option>
+                        <option value="enrolled">O'qishga yozildi</option>
+                        <option value="rejected">Rad etildi</option>
+                    </select>
+                </div>
+            </section>
+
+            <!-- Leads Table -->
+            <section class="table-card">
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>O'quvchi</th>
+                                <th>Telefon</th>
+                                <th>Filial</th>
+                                <th>Kurs</th>
+                                <th>Sana</th>
+                                <th>Holat</th>
+                                <th>Amal</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leads-tbody">
+                            <!-- JS orqali to'ldiriladi -->
+                        </tbody>
+                    </table>
+                </div>
+                <div id="empty-state" class="empty-state hidden">
+                    <i class="fas fa-inbox"></i>
+                    <p>Hozircha arizalar mavjud emas</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>

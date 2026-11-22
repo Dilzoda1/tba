@@ -1,0 +1,685 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TechBridge O'quv Markazi — Yakkabog' va Chiroqchi filiallari</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" href="pic/logo.jpg">
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar">
+      <div class="container nav-container">
+        <div class="logo">
+          <img src="pic/logo.jpg" alt="TechBridge Logo" />
+          <span>TechBridge</span>
+        </div>
+
+        <div class="nav-links">
+          <a href="#home">Asosiy</a>
+          <a href="#about">Biz haqimizda</a>
+          <a href="#branches">Filiallar</a>
+          <a href="#courses">Kurslar</a>
+          <a href="#mentors">Mentorlar</a>
+          <a href="#testimonials">Fikrlar</a>
+          <a href="#contact">Aloqa</a>
+          <button
+            id="theme-toggle"
+            class="theme-btn"
+            aria-label="Mavzuni o'zgartirish"
+          >
+            <i class="fas fa-moon"></i>
+          </button>
+        </div>
+
+        <div class="mobile-controls">
+          <button
+            id="theme-toggle-mobile"
+            class="theme-btn"
+            aria-label="Mavzuni o'zgartirish"
+          >
+            <i class="fas fa-moon"></i>
+          </button>
+          <button id="mobile-menu-btn" class="menu-btn" aria-label="Menyu">
+            <i class="fas fa-bars"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div id="mobile-menu" class="mobile-menu hidden">
+        <a href="#home">Asosiy</a>
+        <a href="#about">Biz haqimizda</a>
+        <a href="#branches">Filiallar</a>
+        <a href="#courses">Kurslar</a>
+        <a href="#mentors">Mentorlar</a>
+        <a href="#testimonials">Fikrlar</a>
+        <a href="#contact">Aloqa</a>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+      <div class="hero-content">
+        <h1>Kelajak kasbini biz bilan egallang!</h1>
+        <p>
+          Zamonaviy kasblarni IT sohasining mutaxassislaridan Yakkabog' va
+          Chiroqchi filiallarimizda o'rganing.
+        </p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary">Ro'yxatdan o'tish</a>
+          <a href="#branches" class="btn btn-outline">Filiallarimiz</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section bg-secondary">
+      <div class="container">
+        <div class="section-header">
+          <h2>Biz haqimizda</h2>
+          <p>
+            TechBridge - bu shunchaki o'quv markazi emas, bu sizning IT
+            olamidagi muvaffaqiyatli karyerangizning boshlanish nuqtasidir.
+          </p>
+        </div>
+
+        <div class="grid grid-2 mt-4">
+          <div class="card border-top-primary">
+            <div class="icon-lg text-primary">
+              <i class="fas fa-building-circle-check"></i>
+            </div>
+            <h3>24/7 Kovorking</h3>
+            <p class="text-muted">
+              O'quvchilarimiz uchun istalgan vaqtda kelib o'qish, amaliyot
+              qilish va o'z ustida ishlash uchun 24/7 ishlaydigan qulay
+              kovorking zonasi mavjud.
+            </p>
+          </div>
+          <div class="card border-top-primary">
+            <div class="icon-lg text-primary">
+              <i class="fas fa-desktop"></i>
+            </div>
+            <h3>Zamonaviy Kompyuterlar</h3>
+            <p class="text-muted">
+              Barcha o'quv xonalari so'nggi rusumdagi kuchli kompyuterlar va
+              kerakli dasturiy ta'minotlar bilan jihozlangan bo'lib, noutbuksiz
+              ham bemalol o'qish imkoniyati bor.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Branches Section -->
+    <section id="branches" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Bizning Filiallar</h2>
+          <p>
+            Sizga qulay bo'lgan filialni tanlang va zamonaviy kasblarni
+            o'rganishni bugunoq boshlang
+          </p>
+        </div>
+
+        <div class="grid grid-2">
+          <!-- Branch 1: Yakkabog' -->
+          <div class="card branch-card border-top-primary">
+            <div class="branch-badge">1-filial</div>
+            <h3>
+              <i class="fas fa-location-dot text-primary"></i> Yakkabog' filiali
+            </h3>
+            <p class="text-muted mb-15">
+              Qashqadaryo viloyati, Yakkabog' tumani
+            </p>
+
+            <div class="branch-meta">
+              <div>
+                <i class="fas fa-phone-alt text-primary"></i>
+                <a href="tel:+998333360300">+998 33 336 03 00</a>
+              </div>
+              <div>
+                <i class="fab fa-instagram text-primary"></i>
+                <a
+                  href="https://www.instagram.com/tba_uz?utm_source=ig_web_button_share_sheet&knvt=ZDNlZDc0MzIxNw=="
+                  target="_blank"
+                  >@tba_uz</a
+                >
+              </div>
+              <div>
+                <i class="fas fa-map-marked-alt text-primary"></i>
+                <a href="https://goo.gl/maps/rWgKPMfxzKSNpP6L9" target="_blank"
+                  >Google Maps orqali ochish</a
+                >
+              </div>
+            </div>
+
+            <div class="branch-courses">
+              <span class="course-tag">Dasturlash</span>
+              <span class="course-tag">Flutter</span>
+              <span class="course-tag">Robototexnika</span>
+            </div>
+
+            <button
+              type="button"
+              class="btn btn-primary btn-block select-branch-btn"
+              data-branch="yakkabog"
+            >
+              Yakkabog' filialiga yozilish
+            </button>
+          </div>
+
+          <!-- Branch 2: Chiroqchi -->
+          <div class="card branch-card border-top-cyan">
+            <div class="branch-badge badge-cyan">2-filial</div>
+            <h3>
+              <i class="fas fa-location-dot text-cyan"></i> Chiroqchi filiali
+            </h3>
+            <p class="text-muted mb-15">
+              Qashqadaryo viloyati, Chiroqchi tumani (IT-Center)
+            </p>
+
+            <div class="branch-meta">
+              <div>
+                <i class="fas fa-phone-alt text-cyan"></i>
+                <a href="tel:+998874500300">+998 87 450 03 00</a>
+              </div>
+              <div>
+                <i class="fab fa-instagram text-cyan"></i>
+                <a
+                  href="https://www.instagram.com/tba_chiroqchi?gwpx=MWRjamVhOXFma3BiOQ=="
+                  target="_blank"
+                  >@tba_chiroqchi</a
+                >
+              </div>
+              <div>
+                <i class="fas fa-map-marked-alt text-cyan"></i>
+                <a
+                  href="https://maps.app.goo.gl/4pLET4BqtkeFxiWS9"
+                  target="_blank"
+                  >Google Maps orqali ochish</a
+                >
+              </div>
+            </div>
+
+            <div class="branch-courses">
+              <span class="course-tag tag-cyan">Dasturlash</span>
+              <span class="course-tag tag-cyan">AI (Sun'iy intellekt)</span>
+              <span class="course-tag tag-cyan">SMM</span>
+              <span class="course-tag tag-cyan">Ingliz tili</span>
+            </div>
+
+            <button
+              type="button"
+              class="btn btn-cyan btn-block select-branch-btn"
+              data-branch="chiroqchi"
+            >
+              Chiroqchi filialiga yozilish
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section id="courses" class="section bg-secondary">
+      <div class="container">
+        <div class="section-header">
+          <h2>Bizning Kurslar</h2>
+          <p>
+            Filialni tanlab, o'sha hududda mavjud yo'nalishlar bilan tanishing
+          </p>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div class="filter-tabs" role="tablist">
+          <button class="filter-btn active" data-filter="all">
+            Barcha kurslar
+          </button>
+          <button class="filter-btn" data-filter="yakkabog">
+            Yakkabog' filiali
+          </button>
+          <button class="filter-btn" data-filter="chiroqchi">
+            Chiroqchi filiali
+          </button>
+        </div>
+
+        <div class="grid grid-3" id="courses-grid">
+          <div class="card course-card" data-branches="yakkabog chiroqchi">
+            <div class="course-header bg-blue-light">
+              <i class="fas fa-code text-primary"></i>
+            </div>
+            <div class="course-body">
+              <div class="branch-pills">
+                <span class="pill pill-primary">Yakkabog'</span>
+                <span class="pill pill-cyan">Chiroqchi</span>
+              </div>
+              <h3>Dasturlash</h3>
+              <p class="text-muted">
+                Web va Backend dasturlash sirlarini noldan o'rganing. Python,
+                JavaScript kabi tillarda real loyihalar qiling.
+              </p>
+            </div>
+          </div>
+
+          <div class="card course-card" data-branches="yakkabog">
+            <div class="course-header bg-cyan-light">
+              <i class="fab fa-flutter text-cyan"></i>
+            </div>
+            <div class="course-body">
+              <div class="branch-pills">
+                <span class="pill pill-primary">Yakkabog'</span>
+              </div>
+              <h3>Flutter</h3>
+              <p class="text-muted">
+                Bitta kod bazasi orqali iOS va Android uchun chiroyli va tezkor
+                mobil ilovalar yaratishni o'rganing.
+              </p>
+            </div>
+          </div>
+
+          <div class="card course-card" data-branches="yakkabog">
+            <div class="course-header bg-orange-light">
+              <i class="fas fa-robot text-orange"></i>
+            </div>
+            <div class="course-body">
+              <div class="branch-pills">
+                <span class="pill pill-primary">Yakkabog'</span>
+              </div>
+              <h3>Robototexnika</h3>
+              <p class="text-muted">
+                Arduino va Raspberry Pi yordamida o'z robotlaringizni yarating.
+                Elektronika va kodlashni amalda sinang.
+              </p>
+            </div>
+          </div>
+
+          <div class="card course-card" data-branches="chiroqchi">
+            <div class="course-header bg-purple-light">
+              <i class="fas fa-brain text-purple"></i>
+            </div>
+            <div class="course-body">
+              <div class="branch-pills">
+                <span class="pill pill-cyan">Chiroqchi</span>
+              </div>
+              <h3>AI (Sun'iy intellekt)</h3>
+              <p class="text-muted">
+                Zamonaviy sun'iy intellekt vositalari, prompt muhandisligi va AI
+                yordamida avtomatlashtirishni amalda o'rganing.
+              </p>
+            </div>
+          </div>
+
+          <div class="card course-card" data-branches="chiroqchi">
+            <div class="course-header bg-pink-light">
+              <i class="fas fa-bullhorn text-pink"></i>
+            </div>
+            <div class="course-body">
+              <div class="branch-pills">
+                <span class="pill pill-cyan">Chiroqchi</span>
+              </div>
+              <h3>SMM</h3>
+              <p class="text-muted">
+                Ijtimoiy tarmoqlarda brendlarni rivojlantirish, kontent
+                strategiya, target reklama va sotuvlarni oshirish sirlari.
+              </p>
+            </div>
+          </div>
+
+          <div class="card course-card" data-branches="chiroqchi">
+            <div class="course-header bg-green-light">
+              <i class="fas fa-language text-green"></i>
+            </div>
+            <div class="course-body">
+              <div class="branch-pills">
+                <span class="pill pill-cyan">Chiroqchi</span>
+              </div>
+              <h3>Ingliz tili</h3>
+              <p class="text-muted">
+                General English va IT sohasiga moslashtirilgan ingliz tili
+                darslari orqali xalqaro imkoniyatlarga yo'l oching.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mentors Section -->
+    <section id="mentors" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Bizning Mentorlar</h2>
+          <p>O'z sohasining haqiqiy mutaxassislaridan ta'lim oling</p>
+        </div>
+        <div class="grid grid-3">
+          <div class="card mentor-card text-center">
+            <div class="mentor-img bg-blue-light text-primary">
+              <i class="fas fa-laptop-code"></i>
+            </div>
+            <h3>Alisher Rustamov</h3>
+            <p class="text-primary mb-15 font-semibold">
+              Katta Dasturchi (Backend)
+            </p>
+            <p class="text-muted mb-20">
+              5 yillik tajribaga ega mutaxassis. Python va Node.js bo'yicha
+              ekspert.
+            </p>
+            <div class="social-links">
+              <a href="#"><i class="fab fa-telegram"></i></a>
+              <a href="#"><i class="fab fa-linkedin"></i></a>
+              <a href="#"><i class="fab fa-github"></i></a>
+            </div>
+          </div>
+          <div class="card mentor-card text-center">
+            <div class="mentor-img bg-cyan-light text-cyan">
+              <i class="fas fa-mobile-alt"></i>
+            </div>
+            <h3>Nodira Karimova</h3>
+            <p class="text-cyan mb-15 font-semibold">Flutter Dasturchi</p>
+            <p class="text-muted mb-20">
+              O'nlab muvaffaqiyatli mobil ilovalar muallifi. 3 yillik pedagogik
+              tajriba.
+            </p>
+            <div class="social-links">
+              <a href="#"><i class="fab fa-telegram"></i></a>
+              <a href="#"><i class="fab fa-linkedin"></i></a>
+              <a href="#"><i class="fab fa-github"></i></a>
+            </div>
+          </div>
+          <div class="card mentor-card text-center">
+            <div class="mentor-img bg-orange-light text-orange">
+              <i class="fas fa-microchip"></i>
+            </div>
+            <h3>Javohir To'rayev</h3>
+            <p class="text-orange mb-15 font-semibold">
+              Robototexnika Muhandisi
+            </p>
+            <p class="text-muted mb-20">
+              Xalqaro robototexnika musobaqalari g'olibi. Arduino va IoT
+              mutaxassisi.
+            </p>
+            <div class="social-links">
+              <a href="#"><i class="fab fa-telegram"></i></a>
+              <a href="#"><i class="fab fa-linkedin"></i></a>
+              <a href="#"><i class="fab fa-github"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="section bg-secondary">
+      <div class="container">
+        <div class="section-header">
+          <h2>O'quvchilar Fikri</h2>
+        </div>
+        <div class="grid grid-3">
+          <div class="card testimonial-card">
+            <i class="fas fa-quote-right quote-icon"></i>
+            <div class="stars">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i
+              ><i class="fas fa-star"></i><i class="fas fa-star"></i
+              ><i class="fas fa-star"></i>
+            </div>
+            <p class="text-muted italic">
+              "TechBridge'da Dasturlash kursida o'qidim. Muhit juda zo'r,
+              ustozlar tajribali. Kovorking markazi borligi manga darsdan keyin
+              ham qolib ishlashimga juda katta yordam berdi."
+            </p>
+            <div class="user-info">
+              <div class="avatar bg-blue-light text-primary">S</div>
+              <div>
+                <h4>Sardor Aliyev</h4>
+                <span>Dasturlash kursi bitiruvchisi</span>
+              </div>
+            </div>
+          </div>
+          <div class="card testimonial-card">
+            <i class="fas fa-quote-right quote-icon"></i>
+            <div class="stars">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i
+              ><i class="fas fa-star"></i><i class="fas fa-star"></i
+              ><i class="fas fa-star"></i>
+            </div>
+            <p class="text-muted italic">
+              "Flutter orqali ilovalar yaratishni o'rgandim. Kompyuterlar
+              kuchli, umuman muammo bo'lmadi. Kurs yakunida o'z portfoliomga ega
+              bo'ldim."
+            </p>
+            <div class="user-info">
+              <div class="avatar bg-cyan-light text-cyan">M</div>
+              <div>
+                <h4>Malika To'rayeva</h4>
+                <span>Flutter kursi bitiruvchisi</span>
+              </div>
+            </div>
+          </div>
+          <div class="card testimonial-card">
+            <i class="fas fa-quote-right quote-icon"></i>
+            <div class="stars">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i
+              ><i class="fas fa-star"></i><i class="fas fa-star"></i
+              ><i class="fas fa-star-half-alt"></i>
+            </div>
+            <p class="text-muted italic">
+              "Robototexnika darslari juda qiziqarli o'tadi. Har xil datchiklar
+              bilan ishlash orqali ko'p narsani amaliy o'rgandim. Ustozlarga
+              rahmat!"
+            </p>
+            <div class="user-info">
+              <div class="avatar bg-orange-light text-orange">D</div>
+              <div>
+                <h4>Doston Karimov</h4>
+                <span>Robototexnika kursi bitiruvchisi</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & Map -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="contact-wrapper">
+          <div class="contact-info">
+            <h2>Biz bilan bog'laning</h2>
+            <p>
+              Kerakli filialni tanlab, telefon raqami, Instagram sahifasi va
+              jonli xarita orqali manzilimizni ko'rishingiz mumkin.
+            </p>
+
+            <div class="branch-tabs">
+              <button
+                type="button"
+                class="branch-tab-btn active"
+                data-map-branch="yakkabog"
+              >
+                <i class="fas fa-map-pin"></i> Yakkabog' filiali
+              </button>
+              <button
+                type="button"
+                class="branch-tab-btn"
+                data-map-branch="chiroqchi"
+              >
+                <i class="fas fa-map-pin"></i> Chiroqchi filiali
+              </button>
+            </div>
+
+            <div class="contact-list">
+              <div class="contact-item">
+                <div class="icon-circle"><i class="fas fa-phone-alt"></i></div>
+                <div>
+                  <small id="branch-phone-label"
+                    >Telefon raqam (Yakkabog' filiali)</small
+                  >
+                  <a id="branch-phone-link" href="tel:+998333360300"
+                    >+998 33 336 03 00</a
+                  >
+                </div>
+              </div>
+              <div class="contact-item">
+                <div class="icon-circle">
+                  <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <div>
+                  <small id="branch-address-label"
+                    >Manzil (Yakkabog' tumani)</small
+                  >
+                  <a
+                    id="branch-map-link"
+                    href="https://goo.gl/maps/rWgKPMfxzKSNpP6L9"
+                    target="_blank"
+                    >Xaritada ko'rish (Google Maps)</a
+                  >
+                </div>
+              </div>
+              <div class="contact-item">
+                <div class="icon-circle"><i class="fab fa-instagram"></i></div>
+                <div>
+                  <small id="branch-instagram-label"
+                    >Instagram sahifa (Yakkabog' filiali)</small
+                  >
+                  <a
+                    id="branch-instagram-link"
+                    href="https://www.instagram.com/tba_uz?utm_source=ig_web_button_share_sheet&knvt=ZDNlZDc0MzIxNw=="
+                    target="_blank"
+                    >@tba_uz</a
+                  >
+                </div>
+              </div>
+              <div class="contact-item">
+                <div class="icon-circle">
+                  <i class="fab fa-telegram-plane"></i>
+                </div>
+                <div>
+                  <small>Telegram kanal</small>
+                  <a href="https://t.me/techbridge_uz" target="_blank"
+                    >t.me/techbridge_uz</a
+                  >
+                </div>
+              </div>
+              <div class="contact-item">
+                <div class="icon-circle"><i class="fas fa-user-tie"></i></div>
+                <div>
+                  <small>Manager bilan bog'lanish</small>
+                  <a href="https://t.me/techbridge_manager" target="_blank"
+                    >@techbridge_manager</a
+                  >
+                </div>
+              </div>
+            </div>
+
+            <div class="map-container">
+              <iframe
+                id="branch-map-iframe"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1141.2291079549323!2d66.69380555!3d38.97619445!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzjCsDU4JzM0LjMiTiA2NsKwNDEnMzcuNyJF!5e0!3m2!1sen!2s!4v1690000000000!5m2!1sen!2s"
+                width="100%"
+                height="100%"
+                style="border: 0"
+                allowfullscreen=""
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+              ></iframe>
+            </div>
+          </div>
+
+          <div class="contact-form">
+            <h3>Ro'yxatdan o'tish</h3>
+            <form id="contact-form-element">
+              <div class="form-group">
+                <label for="student-name">Ism familiyangiz</label>
+                <input
+                  id="student-name"
+                  type="text"
+                  class="form-control"
+                  placeholder="Aliyev Vali"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="student-phone">Telefon raqamingiz</label>
+                <input
+                  id="student-phone"
+                  type="tel"
+                  class="form-control"
+                  placeholder="+998 90 123 45 67"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="branch-select">Filialni tanlang</label>
+                <select id="branch-select" class="form-control" required>
+                  <option value="yakkabog">Yakkabog' filiali</option>
+                  <option value="chiroqchi">Chiroqchi filiali</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="course-select">Qaysi kursda o'qimoqchisiz?</label>
+                <select
+                  id="course-select"
+                  class="form-control"
+                  required
+                ></select>
+              </div>
+              <p id="form-error" class="form-error hidden"></p>
+              <button
+                id="submit-btn"
+                type="submit"
+                class="btn btn-primary btn-block"
+              >
+                Yuborish
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container text-center">
+        <div class="footer-logo">
+          <img src="pic/logo.jpg" alt="Logo" />
+          <span>TechBridge</span>
+        </div>
+        <p class="footer-branches">
+          Yakkabog' filiali: +998 33 336 03 00 &nbsp;|&nbsp; Chiroqchi filiali:
+          +998 87 450 03 00
+        </p>
+        <p>
+          © 2026 TechBridge o'quv markazi. Barcha huquqlar himoyalangan.
+          &nbsp;|&nbsp;
+          <a href="admin.html" target="_blank" class="footer-admin-link">Admin panel</a>
+        </p>
+      </div>
+    </footer>
+
+    <!-- Success Modal -->
+    <div id="success-modal" class="modal hidden">
+      <div class="modal-content">
+        <div class="modal-icon">
+          <i class="fas fa-check"></i>
+        </div>
+        <h3>Qabul qilindi!</h3>
+        <p id="modal-message">
+          Ma'lumotlaringiz muvaffaqiyatli yuborildi. Tez orada menejerlarimiz
+          siz bilan bog'lanishadi.
+        </p>
+        <button id="close-modal" class="btn btn-secondary btn-block">
+          Yopish
+        </button>
+      </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
