@@ -341,4 +341,60 @@ document.addEventListener("DOMContentLoaded", () => {
       if (e.target === successModal) successModal.classList.add("hidden");
     });
   }
+
+  // --- Mentor 3D Flip + Tilt + Glare Cards ---
+  const mentorFlipCards = document.querySelectorAll(".mentor-flip-card");
+  mentorFlipCards.forEach((card) => {
+    const shell = card.querySelector(".mentor-tilt-shell");
+
+    const resetTilt = () => {
+      if (!shell) return;
+      shell.style.setProperty("--rx", "0deg");
+      shell.style.setProperty("--ry", "0deg");
+    };
+
+    const toggleFlip = () => {
+      const flipped = card.classList.toggle("is-flipped");
+      card.setAttribute("aria-pressed", String(flipped));
+      resetTilt();
+
+      // To'lqinli chaqnash animatsiyasini qayta ishga tushirish
+      card.classList.remove("is-bursting");
+      void card.offsetWidth;
+      card.classList.add("is-bursting");
+    };
+
+    // Sichqoncha harakati bilan 3D egilish va shu'la
+    card.addEventListener("mousemove", (e) => {
+      if (!shell || card.classList.contains("is-flipped")) return;
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const rotateY = (x / rect.width - 0.5) * 16;
+      const rotateX = (y / rect.height - 0.5) * -16;
+
+      shell.style.setProperty("--rx", `${rotateX.toFixed(2)}deg`);
+      shell.style.setProperty("--ry", `${rotateY.toFixed(2)}deg`);
+      card.style.setProperty("--mx", `${((x / rect.width) * 100).toFixed(1)}%`);
+      card.style.setProperty(
+        "--my",
+        `${((y / rect.height) * 100).toFixed(1)}%`,
+      );
+    });
+
+    card.addEventListener("mouseleave", resetTilt);
+
+    card.addEventListener("click", (e) => {
+      // Orqa tomondagi ijtimoiy tarmoq linklari bosilganda karta qaytib aylanib ketmasin
+      if (e.target.closest("a")) return;
+      toggleFlip();
+    });
+
+    card.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        toggleFlip();
+      }
+    });
+  });
 });

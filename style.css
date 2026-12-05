@@ -335,7 +335,8 @@ html.dark .theme-purple { background: linear-gradient(120deg, #111827 0%, #4c1d9
 html.dark .theme-coral  { background: linear-gradient(120deg, #111827 0%, #881337 60%, #e11d48 100%); }
 html.dark .theme-slate  { background: linear-gradient(120deg, #111827 0%, #334155 60%, #64748b 100%); }
 
-.mentor-card { padding: 40px 20px; }
+/* mentor  */
+/* .mentor-card { padding: 40px 20px; }
 .mentor-img { width: 100px; height: 100px; border-radius: 50%; margin: 0 auto 20px; display: flex; align-items: center; justify-content: center; font-size: 3rem; }
 .social-links { display: flex; justify-content: center; gap: 15px; }
 .social-links a {
@@ -343,6 +344,429 @@ html.dark .theme-slate  { background: linear-gradient(120deg, #111827 0%, #33415
     border-radius: 50%; background-color: var(--bg-secondary); color: var(--text-muted); text-decoration: none; transition: all 0.3s;
 }
 .social-links a:hover { background-color: var(--primary); color: #fff; transform: translateY(-3px); }
+
+ */
+
+/* =========================================================
+   MODERN 3D FLIP + TILT + NEON MENTOR CARDS
+   ========================================================= */
+@property --mentor-angle {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+}
+
+.mentors-flip-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 28px;
+}
+@media (min-width: 768px) {
+    .mentors-flip-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.mentor-flip-card {
+    height: 430px;
+    perspective: 1400px;
+    cursor: pointer;
+    outline: none;
+    user-select: none;
+    --m-accent: #2563eb;
+    --m-accent-2: #60a5fa;
+    --m-tag-bg: rgba(59, 130, 246, 0.28);
+    --m-tag-color: #bfdbfe;
+    --m-tag-border: rgba(147, 197, 253, 0.45);
+    --m-front-bg: linear-gradient(145deg, #1e3a8a 0%, #2563eb 52%, #60a5fa 100%);
+}
+
+.mentor-theme-cyan {
+    --m-accent: #0891b2;
+    --m-accent-2: #22d3ee;
+    --m-tag-bg: rgba(6, 182, 212, 0.28);
+    --m-tag-color: #a5f3fc;
+    --m-tag-border: rgba(103, 232, 249, 0.45);
+    --m-front-bg: linear-gradient(145deg, #164e63 0%, #0891b2 52%, #22d3ee 100%);
+}
+
+.mentor-theme-orange {
+    --m-accent: #ea580c;
+    --m-accent-2: #fb923c;
+    --m-tag-bg: rgba(249, 115, 22, 0.28);
+    --m-tag-color: #fed7aa;
+    --m-tag-border: rgba(253, 186, 116, 0.45);
+    --m-front-bg: linear-gradient(145deg, #7c2d12 0%, #ea580c 52%, #fb923c 100%);
+}
+
+/* Sichqoncha bilan 3D egiladigan tashqi qobiq */
+.mentor-tilt-shell {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 26px;
+    transform-style: preserve-3d;
+    transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: transform 0.22s ease-out;
+}
+
+/* Aylanuvchi neon hoshiya */
+.mentor-neon-border {
+    position: absolute;
+    inset: -3px;
+    border-radius: 28px;
+    background: conic-gradient(
+        from var(--mentor-angle),
+        transparent 0%,
+        var(--m-accent) 18%,
+        var(--m-accent-2) 32%,
+        transparent 50%,
+        var(--m-accent) 76%,
+        transparent 100%
+    );
+    opacity: 0;
+    filter: blur(1px);
+    transition: opacity 0.35s ease;
+    pointer-events: none;
+    z-index: 0;
+    animation: mentorNeonSpin 3.6s linear infinite;
+}
+
+.mentor-flip-card:hover .mentor-neon-border,
+.mentor-flip-card:focus-visible .mentor-neon-border,
+.mentor-flip-card.is-flipped .mentor-neon-border {
+    opacity: 0.9;
+}
+
+@keyframes mentorNeonSpin {
+    to {
+        --mentor-angle: 360deg;
+    }
+}
+
+/* Bosilgandagi to'lqinli chaqnash (burst) */
+.mentor-burst {
+    position: absolute;
+    inset: 0;
+    border-radius: 26px;
+    border: 2px solid var(--m-accent-2);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.mentor-flip-card.is-bursting .mentor-burst {
+    animation: mentorBurstRing 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes mentorBurstRing {
+    0% {
+        transform: scale(0.95);
+        opacity: 0.85;
+    }
+    100% {
+        transform: scale(1.12);
+        opacity: 0;
+    }
+}
+
+/* Prujinali 3D aylanish (Spring Flip) */
+.mentor-flip-inner {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.85s cubic-bezier(0.34, 1.48, 0.64, 1);
+}
+
+.mentor-flip-card.is-flipped .mentor-flip-inner {
+    transform: rotateY(180deg);
+}
+
+.mentor-flip-front,
+.mentor-flip-back {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 24px;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    overflow: hidden;
+    box-shadow: 0 14px 32px rgba(15, 23, 42, 0.14);
+}
+
+/* Old tomoni */
+.mentor-flip-front {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    background: var(--m-front-bg);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+/* Sichqoncha harakatiga ergashuvchi yorug'lik shu'lasi (glare) */
+.mentor-glare {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    background: radial-gradient(
+        circle 220px at var(--mx, 50%) var(--my, 50%),
+        rgba(255, 255, 255, 0.28),
+        transparent 70%
+    );
+}
+
+.mentor-flip-card:not(.is-flipped):hover .mentor-glare {
+    opacity: 1;
+}
+
+.mentor-photo-area {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.mentor-photo-area img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mentor-flip-card:hover .mentor-photo-area img {
+    transform: scale(1.06);
+}
+
+.mentor-photo-fallback {
+    display: none;
+    width: 100%;
+    height: 70%;
+    align-items: center;
+    justify-content: center;
+    font-size: 5.5rem;
+    color: rgba(255, 255, 255, 0.92);
+    text-shadow: 0 14px 28px rgba(0, 0, 0, 0.25);
+    transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.mentor-flip-card:hover .mentor-photo-fallback {
+    transform: translateY(-6px) scale(1.06);
+}
+
+.flip-hint {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    z-index: 5;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 13px;
+    border-radius: 99px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #ffffff;
+    background: rgba(15, 23, 42, 0.45);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    transition: background 0.25s, transform 0.25s;
+}
+
+.flip-hint i {
+    transition: transform 0.4s ease;
+}
+
+.mentor-flip-card:hover .flip-hint {
+    background: rgba(15, 23, 42, 0.72);
+    transform: translateY(-1px);
+}
+
+.mentor-flip-card:hover .flip-hint i {
+    transform: rotate(180deg);
+}
+
+.mentor-front-overlay {
+    position: relative;
+    z-index: 3;
+    padding: 56px 24px 24px;
+    background: linear-gradient(
+        to top,
+        rgba(15, 23, 42, 0.94) 0%,
+        rgba(15, 23, 42, 0.62) 60%,
+        transparent 100%
+    );
+    color: #ffffff;
+}
+
+.mentor-subject-tag {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 99px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    background: var(--m-tag-bg);
+    color: var(--m-tag-color);
+    border: 1px solid var(--m-tag-border);
+    backdrop-filter: blur(6px);
+}
+
+.mentor-front-overlay h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 0;
+    color: #ffffff;
+}
+
+/* Orqa tomoni */
+.mentor-flip-back {
+    transform: rotateY(180deg);
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-top: 5px solid var(--m-accent);
+    padding: 26px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Orqa tomondagi elementlarning ketma-ket chiqish animatsiyasi */
+.mentor-flip-back .m-stagger {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.42s ease, transform 0.48s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mentor-flip-card.is-flipped .mentor-flip-back .m-stagger {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.mentor-flip-card.is-flipped .mentor-flip-back .m-stagger:nth-child(1) { transition-delay: 0.22s; }
+.mentor-flip-card.is-flipped .mentor-flip-back .m-stagger:nth-child(2) { transition-delay: 0.30s; }
+.mentor-flip-card.is-flipped .mentor-flip-back .m-stagger:nth-child(3) { transition-delay: 0.38s; }
+.mentor-flip-card.is-flipped .mentor-flip-back .m-stagger:nth-child(4) { transition-delay: 0.46s; }
+.mentor-flip-card.is-flipped .mentor-flip-back .m-stagger:nth-child(5) { transition-delay: 0.54s; }
+
+.mentor-back-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.mentor-back-top h3 {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 3px;
+}
+
+.mentor-back-role {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--m-accent);
+}
+
+.flip-close-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--bg-secondary);
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.25s, color 0.25s, transform 0.3s;
+}
+
+.mentor-flip-back:hover .flip-close-icon {
+    background: var(--m-accent);
+    color: #ffffff;
+    transform: rotate(-45deg);
+}
+
+.mentor-exp-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.mentor-exp-row span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 5px 11px;
+    border-radius: 8px;
+    background: var(--bg-secondary);
+    color: var(--text-main);
+}
+
+.mentor-exp-row i {
+    color: var(--m-accent);
+}
+
+.mentor-back-bio {
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: var(--text-muted);
+    margin-bottom: 18px;
+}
+
+.mentor-back-skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.mentor-back-skills span {
+    font-size: 0.76rem;
+    font-weight: 600;
+    padding: 5px 11px;
+    border-radius: 8px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+}
+
+.mentor-back-socials {
+    display: flex;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid var(--border-color);
+}
+
+.mentor-back-socials a {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background-color: var(--bg-secondary);
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: all 0.25s ease;
+}
+
+.mentor-back-socials a:hover {
+    background-color: var(--m-accent);
+    color: #ffffff;
+    transform: translateY(-3px);
+}
 
 .testimonial-card { position: relative; z-index: 1; }
 .quote-icon { position: absolute; top: 20px; right: 20px; font-size: 4rem; color: var(--border-color); opacity: 0.3; z-index: -1; transition: transform 0.3s; }
