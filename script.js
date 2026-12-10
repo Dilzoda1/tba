@@ -390,6 +390,8 @@ document.addEventListener("DOMContentLoaded", () => {
       toggleFlip();
     });
 
+    
+
     card.addEventListener("keydown", (e) => {
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();

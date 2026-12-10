@@ -506,6 +506,33 @@ html.dark .theme-slate  { background: linear-gradient(120deg, #111827 0%, #33415
     border: 1px solid rgba(255, 255, 255, 0.16);
 }
 
+/* Old tomoni faqat ochiq paytda, orqa tomoni faqat aylanganda bosilsin */
+.mentor-flip-front {
+    pointer-events: auto;
+    z-index: 2;
+}
+
+.mentor-flip-back {
+    pointer-events: none;
+    z-index: 1;
+}
+
+.mentor-flip-card.is-flipped .mentor-flip-front {
+    pointer-events: none;
+    z-index: 1;
+}
+
+.mentor-flip-card.is-flipped .mentor-flip-back {
+    pointer-events: auto;
+    z-index: 2;
+}
+
+.mentor-back-socials a {
+    position: relative;
+    z-index: 10;
+    cursor: pointer;
+}
+
 /* Sichqoncha harakatiga ergashuvchi yorug'lik shu'lasi (glare) */
 .mentor-glare {
     position: absolute;
