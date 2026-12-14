@@ -5,11 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>TechBridge O'quv Markazi — Yakkabog' va Chiroqchi filiallari</title>
     <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-    />
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+     />
     <link rel="stylesheet" href="style.css" />
-    <link rel="icon" href="pic/logo.jpg">
+    <link rel="icon" href="pic/logo.jpg" />
   </head>
   <body>
     <!-- Navbar -->
@@ -45,23 +45,56 @@
           >
             <i class="fas fa-moon"></i>
           </button>
-          <button id="mobile-menu-btn" class="menu-btn" aria-label="Menyu">
+          <button
+            id="mobile-menu-btn"
+            class="menu-btn"
+            aria-label="Menyuni ochish"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+          >
             <i class="fas fa-bars"></i>
           </button>
         </div>
       </div>
-
-      <!-- Mobile Menu -->
-      <div id="mobile-menu" class="mobile-menu hidden">
-        <a href="#home">Asosiy</a>
-        <a href="#about">Biz haqimizda</a>
-        <a href="#branches">Filiallar</a>
-        <a href="#courses">Kurslar</a>
-        <a href="#mentors">Mentorlar</a>
-        <a href="#testimonials">Fikrlar</a>
-        <a href="#contact">Aloqa</a>
-      </div>
     </nav>
+
+    <!-- Mobile Drawer Overlay -->
+    <div
+      id="mobile-menu-overlay"
+      class="mobile-menu-overlay"
+      aria-hidden="true"
+    ></div>
+
+    <!-- Mobile Side Menu (O'ng tomondan chiqadi) -->
+    <aside id="mobile-menu" class="mobile-drawer" aria-label="Mobil menyu">
+      <div class="mobile-drawer-header">
+        <div class="logo">
+          <img src="pic/logo.jpg" alt="TechBridge Logo" />
+          <span>TechBridge</span>
+        </div>
+        <button
+          id="mobile-menu-close"
+          class="menu-btn"
+          aria-label="Menyuni yopish"
+        >
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+
+      <div class="mobile-drawer-links">
+        <a href="#home"><i class="fas fa-home"></i> Asosiy</a>
+        <a href="#about"><i class="fas fa-info-circle"></i> Biz haqimizda</a>
+        <a href="#branches"><i class="fas fa-map-marker-alt"></i> Filiallar</a>
+        <a href="#courses"><i class="fas fa-graduation-cap"></i> Kurslar</a>
+        <a href="#mentors"><i class="fas fa-chalkboard-teacher"></i> Mentorlar</a>
+        <a href="#testimonials"><i class="fas fa-comments"></i> Fikrlar</a>
+        <a href="#contact"><i class="fas fa-phone-alt"></i> Aloqa</a>
+      </div>
+
+      <div class="mobile-drawer-footer">
+        <a href="#contact" class="btn btn-primary btn-block">Ro'yxatdan o'tish</a>
+      </div>
+    </aside>
 
     <!-- Hero Section -->
     <section id="home" class="hero">
@@ -148,12 +181,16 @@
                 <a
                   href="https://www.instagram.com/tba_uz?utm_source=ig_web_button_share_sheet&knvt=ZDNlZDc0MzIxNw=="
                   target="_blank"
+                  rel="noopener noreferrer"
                   >@tba_uz</a
                 >
               </div>
               <div>
                 <i class="fas fa-map-marked-alt text-primary"></i>
-                <a href="https://goo.gl/maps/rWgKPMfxzKSNpP6L9" target="_blank"
+                <a
+                  href="https://goo.gl/maps/rWgKPMfxzKSNpP6L9"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   >Google Maps orqali ochish</a
                 >
               </div>
@@ -194,6 +231,7 @@
                 <a
                   href="https://www.instagram.com/tba_chiroqchi?gwpx=MWRjamVhOXFma3BiOQ=="
                   target="_blank"
+                  rel="noopener noreferrer"
                   >@tba_chiroqchi</a
                 >
               </div>
@@ -202,6 +240,7 @@
                 <a
                   href="https://maps.app.goo.gl/4pLET4BqtkeFxiWS9"
                   target="_blank"
+                  rel="noopener noreferrer"
                   >Google Maps orqali ochish</a
                 >
               </div>
@@ -362,15 +401,10 @@
           <!-- Mentor 1 -->
           <div class="mentor-flip-card mentor-theme-blue" tabindex="0" role="button" aria-pressed="false">
             <div class="mentor-tilt-shell">
-              <div class="mentor-neon-border"></div>
-              <div class="mentor-burst"></div>
-
               <div class="mentor-flip-inner">
                 <!-- Old tomoni -->
                 <div class="mentor-flip-front">
-                  <div class="mentor-glare"></div>
                   <div class="mentor-photo-area">
-                    <!-- Real rasm qo'yish uchun src ichiga rasm manzilini yozing (masalan: pic/alisher.jpg) -->
                     <img
                       src="pic/xurshid.yuldoshev.jpg"
                       alt="Xurshid Yuldoshev"
@@ -432,13 +466,9 @@
           <!-- Mentor 2 -->
           <div class="mentor-flip-card mentor-theme-cyan" tabindex="0" role="button" aria-pressed="false">
             <div class="mentor-tilt-shell">
-              <div class="mentor-neon-border"></div>
-              <div class="mentor-burst"></div>
-
               <div class="mentor-flip-inner">
                 <!-- Old tomoni -->
                 <div class="mentor-flip-front">
-                  <div class="mentor-glare"></div>
                   <div class="mentor-photo-area">
                     <img
                       src="pic/mentor2.jpg"
@@ -483,9 +513,15 @@
                   </div>
 
                   <div class="mentor-back-socials m-stagger">
-                    <a href="#" target="_blank" aria-label="Telegram"><i class="fab fa-telegram-plane"></i></a>
-                    <a href="#" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                    <a href="#" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="https://t.me/username" target="_blank" rel="noopener noreferrer" aria-label="Telegram">
+                      <i class="fab fa-telegram-plane"></i>
+                    </a>
+                    <a href="https://instagram.com/username" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                      <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://github.com/username" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                      <i class="fab fa-github"></i>
+                    </a>
                   </div>
                 </div>
               </div>
@@ -495,13 +531,9 @@
           <!-- Mentor 3 -->
           <div class="mentor-flip-card mentor-theme-orange" tabindex="0" role="button" aria-pressed="false">
             <div class="mentor-tilt-shell">
-              <div class="mentor-neon-border"></div>
-              <div class="mentor-burst"></div>
-
               <div class="mentor-flip-inner">
                 <!-- Old tomoni -->
                 <div class="mentor-flip-front">
-                  <div class="mentor-glare"></div>
                   <div class="mentor-photo-area">
                     <img
                       src="pic/mentor3.jpg"
@@ -546,9 +578,15 @@
                   </div>
 
                   <div class="mentor-back-socials m-stagger">
-                    <a href="#" target="_blank" aria-label="Telegram"><i class="fab fa-telegram-plane"></i></a>
-                    <a href="#" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                    <a href="#" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="https://t.me/username" target="_blank" rel="noopener noreferrer" aria-label="Telegram">
+                      <i class="fab fa-telegram-plane"></i>
+                    </a>
+                    <a href="https://instagram.com/username" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                      <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://github.com/username" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                      <i class="fab fa-github"></i>
+                    </a>
                   </div>
                 </div>
               </div>
@@ -681,6 +719,7 @@
                     id="branch-map-link"
                     href="https://goo.gl/maps/rWgKPMfxzKSNpP6L9"
                     target="_blank"
+                    rel="noopener noreferrer"
                     >Xaritada ko'rish (Google Maps)</a
                   >
                 </div>
@@ -695,6 +734,7 @@
                     id="branch-instagram-link"
                     href="https://www.instagram.com/tba_uz?utm_source=ig_web_button_share_sheet&knvt=ZDNlZDc0MzIxNw=="
                     target="_blank"
+                    rel="noopener noreferrer"
                     >@tba_uz</a
                   >
                 </div>
@@ -705,7 +745,10 @@
                 </div>
                 <div>
                   <small>Telegram kanal</small>
-                  <a href="https://t.me/techbridge_uz" target="_blank"
+                  <a
+                    href="https://t.me/techbridge_uz"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     >t.me/techbridge_uz</a
                   >
                 </div>
@@ -714,7 +757,10 @@
                 <div class="icon-circle"><i class="fas fa-user-tie"></i></div>
                 <div>
                   <small>Manager bilan bog'lanish</small>
-                  <a href="https://t.me/techbridge_manager" target="_blank"
+                  <a
+                    href="https://t.me/techbridge_manager"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     >@techbridge_manager</a
                   >
                 </div>
@@ -801,7 +847,9 @@
         <p>
           © 2026 TechBridge o'quv markazi. Barcha huquqlar himoyalangan.
           &nbsp;|&nbsp;
-          <a href="admin.html" target="_blank" class="footer-admin-link">Admin panel</a>
+          <a href="admin.html" target="_blank" class="footer-admin-link"
+            >Admin panel</a
+          >
         </p>
       </div>
     </footer>

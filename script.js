@@ -80,31 +80,61 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // --- Mobile Menu ---
+  // --- Mobile Menu (Right-Side Drawer) ---
   const mobileMenuBtn = document.getElementById("mobile-menu-btn");
   const mobileMenu = document.getElementById("mobile-menu");
+  const mobileMenuClose = document.getElementById("mobile-menu-close");
+  const mobileMenuOverlay = document.getElementById("mobile-menu-overlay");
+
+  function openMobileMenu() {
+    if (!mobileMenu) return;
+    mobileMenu.classList.add("active");
+    if (mobileMenuOverlay) mobileMenuOverlay.classList.add("active");
+    document.body.classList.add("menu-open");
+    if (mobileMenuBtn) mobileMenuBtn.setAttribute("aria-expanded", "true");
+  }
+
+  function closeMobileMenu() {
+    if (!mobileMenu) return;
+    mobileMenu.classList.remove("active");
+    if (mobileMenuOverlay) mobileMenuOverlay.classList.remove("active");
+    document.body.classList.remove("menu-open");
+    if (mobileMenuBtn) mobileMenuBtn.setAttribute("aria-expanded", "false");
+  }
+
   if (mobileMenuBtn && mobileMenu) {
     mobileMenuBtn.addEventListener("click", () => {
-      mobileMenu.classList.toggle("hidden");
-      const icon = mobileMenuBtn.querySelector("i");
-      icon.classList.toggle("fa-bars", mobileMenu.classList.contains("hidden"));
-      icon.classList.toggle(
-        "fa-times",
-        !mobileMenu.classList.contains("hidden"),
-      );
+      if (mobileMenu.classList.contains("active")) {
+        closeMobileMenu();
+      } else {
+        openMobileMenu();
+      }
     });
+
+    if (mobileMenuClose) {
+      mobileMenuClose.addEventListener("click", closeMobileMenu);
+    }
+
+    if (mobileMenuOverlay) {
+      mobileMenuOverlay.addEventListener("click", closeMobileMenu);
+    }
+
     mobileMenu.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
-        mobileMenu.classList.add("hidden");
-        mobileMenuBtn.querySelector("i").classList.add("fa-bars");
-        mobileMenuBtn.querySelector("i").classList.remove("fa-times");
-      });
+      link.addEventListener("click", closeMobileMenu);
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && mobileMenu.classList.contains("active")) {
+        closeMobileMenu();
+      }
     });
   }
 
   // --- Course Filter ---
   const filterBtns = document.querySelectorAll(".filter-btn");
-  const courseCards = document.querySelectorAll("#courses-grid .course-card");
+  const courseCards = document.querySelectorAll(
+    "#courses-grid .course-card-modern",
+  );
   filterBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
       filterBtns.forEach((b) => b.classList.remove("active"));
@@ -342,7 +372,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // --- Mentor 3D Flip + Tilt + Glare Cards ---
+  // --- Mentor 3D Flip + Tilt Cards ---
   const mentorFlipCards = document.querySelectorAll(".mentor-flip-card");
   mentorFlipCards.forEach((card) => {
     const shell = card.querySelector(".mentor-tilt-shell");
@@ -357,14 +387,14 @@ document.addEventListener("DOMContentLoaded", () => {
       const flipped = card.classList.toggle("is-flipped");
       card.setAttribute("aria-pressed", String(flipped));
       resetTilt();
-
-      // To'lqinli chaqnash animatsiyasini qayta ishga tushirish
-      card.classList.remove("is-bursting");
-      void card.offsetWidth;
-      card.classList.add("is-bursting");
     };
 
-    // Sichqoncha harakati bilan 3D egilish va shu'la
+    card.querySelectorAll(".mentor-back-socials a").forEach((link) => {
+      link.addEventListener("click", (e) => {
+        e.stopPropagation();
+      });
+    });
+
     card.addEventListener("mousemove", (e) => {
       if (!shell || card.classList.contains("is-flipped")) return;
       const rect = card.getBoundingClientRect();
@@ -375,22 +405,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
       shell.style.setProperty("--rx", `${rotateX.toFixed(2)}deg`);
       shell.style.setProperty("--ry", `${rotateY.toFixed(2)}deg`);
-      card.style.setProperty("--mx", `${((x / rect.width) * 100).toFixed(1)}%`);
-      card.style.setProperty(
-        "--my",
-        `${((y / rect.height) * 100).toFixed(1)}%`,
-      );
     });
 
     card.addEventListener("mouseleave", resetTilt);
 
     card.addEventListener("click", (e) => {
-      // Orqa tomondagi ijtimoiy tarmoq linklari bosilganda karta qaytib aylanib ketmasin
       if (e.target.closest("a")) return;
       toggleFlip();
     });
-
-    
 
     card.addEventListener("keydown", (e) => {
       if (e.key === "Enter" || e.key === " ") {

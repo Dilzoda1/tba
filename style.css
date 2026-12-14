@@ -12,7 +12,7 @@
     --card-bg: #ffffff;
     --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
     --shadow-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-    
+
     --blue-light: #dbeafe;
     --cyan: #0891b2;
     --cyan-hover: #0e7490;
@@ -37,7 +37,7 @@ html.dark {
     --card-bg: #111827;
     --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
     --shadow-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
-    
+
     --blue-light: rgba(37, 99, 235, 0.2);
     --cyan-light: rgba(8, 145, 178, 0.2);
     --orange-light: rgba(249, 115, 22, 0.2);
@@ -55,6 +55,8 @@ body {
     transition: background-color 0.3s, color 0.3s;
     line-height: 1.5;
 }
+
+.hidden { display: none !important; }
 
 .text-primary { color: var(--primary); }
 .text-cyan { color: var(--cyan); }
@@ -92,6 +94,7 @@ body {
 }
 .mt-4 { margin-top: 40px; }
 
+/* Navbar */
 .navbar {
     position: fixed; top: 0; width: 100%; z-index: 50;
     background-color: var(--nav-bg); backdrop-filter: blur(10px);
@@ -110,13 +113,117 @@ body {
     cursor: pointer; padding: 10px; border-radius: 50%; transition: background 0.3s;
 }
 .theme-btn:hover, .menu-btn:hover { background-color: var(--border-color); }
-.mobile-controls { display: flex; align-items: center; }
+.mobile-controls { display: flex; align-items: center; gap: 4px; }
 @media (min-width: 960px) { .mobile-controls { display: none; } }
-.mobile-menu { background-color: var(--bg-main); border-top: 1px solid var(--border-color); padding: 15px 0; text-align: center; }
-.mobile-menu a { display: block; padding: 12px; text-decoration: none; color: var(--text-main); font-weight: 600; }
-.mobile-menu a:hover { background-color: var(--bg-secondary); }
-.hidden { display: none !important; }
 
+/* Mobile Right-Side Drawer Menu */
+.mobile-menu-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    background-color: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(4px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.mobile-menu-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.mobile-drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    z-index: 100;
+    width: min(310px, 82vw);
+    height: 100dvh;
+    background-color: var(--card-bg);
+    border-left: 1px solid var(--border-color);
+    box-shadow: -12px 0 35px rgba(0, 0, 0, 0.22);
+    display: flex;
+    flex-direction: column;
+    transform: translateX(100%);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mobile-drawer.active {
+    transform: translateX(0);
+}
+
+.mobile-drawer-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 20px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.mobile-drawer-header .logo img {
+    height: 36px;
+}
+
+.mobile-drawer-header .logo span {
+    font-size: 1.25rem;
+}
+
+.mobile-drawer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 18px 14px;
+    overflow-y: auto;
+    flex: 1;
+}
+
+.mobile-drawer-links a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 16px;
+    border-radius: 12px;
+    text-decoration: none;
+    color: var(--text-main);
+    font-weight: 600;
+    font-size: 1rem;
+    transition: background-color 0.2s, color 0.2s, transform 0.2s;
+}
+
+.mobile-drawer-links a i {
+    width: 20px;
+    text-align: center;
+    color: var(--primary);
+}
+
+.mobile-drawer-links a:hover {
+    background-color: var(--bg-secondary);
+    color: var(--primary);
+    transform: translateX(4px);
+}
+
+.mobile-drawer-footer {
+    padding: 16px 20px 24px;
+    border-top: 1px solid var(--border-color);
+}
+
+.mobile-drawer-footer .btn-block {
+    margin-top: 0;
+}
+
+body.menu-open {
+    overflow: hidden;
+}
+
+@media (min-width: 960px) {
+    .mobile-drawer,
+    .mobile-menu-overlay {
+        display: none;
+    }
+}
+
+/* Hero */
 .hero {
     height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center;
     background-image: linear-gradient(rgba(17, 24, 39, 0.75), rgba(17, 24, 39, 0.75)), url('pic/image.png');
@@ -131,6 +238,7 @@ body {
     .hero-content p { font-size: 1.4rem; }
 }
 
+/* Buttons */
 .btn {
     display: inline-block; padding: 14px 28px; border-radius: 99px; text-decoration: none;
     font-weight: 700; font-size: 1rem; cursor: pointer; border: none; transition: all 0.3s;
@@ -147,6 +255,7 @@ body {
 .btn-secondary:hover { background-color: var(--border-color); }
 .btn-block { width: 100%; display: block; margin-top: 20px; border-radius: 12px; }
 
+/* Cards & Branches */
 .card {
     background-color: var(--card-bg); border-radius: 16px; padding: 30px;
     box-shadow: var(--shadow); transition: box-shadow 0.3s, transform 0.3s;
@@ -171,6 +280,7 @@ body {
 .course-tag { padding: 6px 12px; border-radius: 8px; font-size: 0.85rem; font-weight: 600; background-color: var(--blue-light); color: var(--primary); }
 .tag-cyan { background-color: var(--cyan-light); color: var(--cyan); }
 
+/* Filter Tabs */
 .filter-tabs { display: flex; justify-content: center; gap: 12px; margin-bottom: 40px; flex-wrap: wrap; }
 .filter-btn {
     padding: 10px 22px; border-radius: 99px; border: 1px solid var(--border-color);
@@ -179,14 +289,6 @@ body {
 }
 .filter-btn:hover { border-color: var(--primary); color: var(--primary); }
 .filter-btn.active { background-color: var(--primary); border-color: var(--primary); color: #fff; box-shadow: 0 6px 12px -2px rgba(37, 99, 235, 0.3); }
-
-/* .course-card { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
-.course-header { height: 180px; display: flex; align-items: center; justify-content: center; font-size: 3.75rem; }
-.course-body { padding: 25px; text-align: center; }
-.branch-pills { display: flex; justify-content: center; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
-.pill { font-size: 0.75rem; font-weight: 700; padding: 3px 10px; border-radius: 99px; }
-.pill-primary { background-color: var(--blue-light); color: var(--primary); }
-.pill-cyan { background-color: var(--cyan-light); color: var(--cyan); } */
 
 /* Modern Courses Grid */
 .courses-grid-modern {
@@ -260,7 +362,6 @@ body {
     border: 1px solid rgba(255, 255, 255, 0.8);
 }
 
-/* Right Visual Area */
 .course-visual {
     position: relative;
     z-index: 2;
@@ -291,7 +392,6 @@ body {
     transform: rotate(0deg) translate(4px, 4px) scale(1.06);
 }
 
-/* Agar keyinchalik 3D PNG rasm qo'ymoqchi bo'lsangiz */
 .course-visual img {
     width: 145px;
     height: auto;
@@ -304,7 +404,6 @@ body {
     transform: translate(6px, 8px) scale(1.05);
 }
 
-/* Light Mode Gradients (rasmdagidek chapdan o'ngga) */
 .theme-teal   { background: linear-gradient(120deg, #f8fafc 0%, #ccfbf1 48%, #2dd4bf 100%); }
 .theme-blue   { background: linear-gradient(120deg, #f8fafc 0%, #dbeafe 48%, #60a5fa 100%); }
 .theme-orange { background: linear-gradient(120deg, #fffaf5 0%, #fed7aa 48%, #fb923c 100%); }
@@ -312,7 +411,6 @@ body {
 .theme-coral  { background: linear-gradient(120deg, #fff5f5 0%, #fecaca 48%, #f43f5e 100%); }
 .theme-slate  { background: linear-gradient(120deg, #f8fafc 0%, #e2e8f0 48%, #94a3b8 100%); }
 
-/* Dark Mode moslashuvi */
 html.dark .course-card-modern {
     border-color: rgba(255, 255, 255, 0.08);
 }
@@ -335,27 +433,9 @@ html.dark .theme-purple { background: linear-gradient(120deg, #111827 0%, #4c1d9
 html.dark .theme-coral  { background: linear-gradient(120deg, #111827 0%, #881337 60%, #e11d48 100%); }
 html.dark .theme-slate  { background: linear-gradient(120deg, #111827 0%, #334155 60%, #64748b 100%); }
 
-/* mentor  */
-/* .mentor-card { padding: 40px 20px; }
-.mentor-img { width: 100px; height: 100px; border-radius: 50%; margin: 0 auto 20px; display: flex; align-items: center; justify-content: center; font-size: 3rem; }
-.social-links { display: flex; justify-content: center; gap: 15px; }
-.social-links a {
-    display: flex; align-items: center; justify-content: center; width: 40px; height: 40px;
-    border-radius: 50%; background-color: var(--bg-secondary); color: var(--text-muted); text-decoration: none; transition: all 0.3s;
-}
-.social-links a:hover { background-color: var(--primary); color: #fff; transform: translateY(-3px); }
-
- */
-
 /* =========================================================
-   MODERN 3D FLIP + TILT + NEON MENTOR CARDS
+   MODERN 3D FLIP MENTOR CARDS
    ========================================================= */
-@property --mentor-angle {
-    syntax: "<angle>";
-    initial-value: 0deg;
-    inherits: false;
-}
-
 .mentors-flip-grid {
     display: grid;
     grid-template-columns: 1fr;
@@ -374,7 +454,6 @@ html.dark .theme-slate  { background: linear-gradient(120deg, #111827 0%, #33415
     outline: none;
     user-select: none;
     --m-accent: #2563eb;
-    --m-accent-2: #60a5fa;
     --m-tag-bg: rgba(59, 130, 246, 0.28);
     --m-tag-color: #bfdbfe;
     --m-tag-border: rgba(147, 197, 253, 0.45);
@@ -383,7 +462,6 @@ html.dark .theme-slate  { background: linear-gradient(120deg, #111827 0%, #33415
 
 .mentor-theme-cyan {
     --m-accent: #0891b2;
-    --m-accent-2: #22d3ee;
     --m-tag-bg: rgba(6, 182, 212, 0.28);
     --m-tag-color: #a5f3fc;
     --m-tag-border: rgba(103, 232, 249, 0.45);
@@ -392,14 +470,12 @@ html.dark .theme-slate  { background: linear-gradient(120deg, #111827 0%, #33415
 
 .mentor-theme-orange {
     --m-accent: #ea580c;
-    --m-accent-2: #fb923c;
     --m-tag-bg: rgba(249, 115, 22, 0.28);
     --m-tag-color: #fed7aa;
     --m-tag-border: rgba(253, 186, 116, 0.45);
     --m-front-bg: linear-gradient(145deg, #7c2d12 0%, #ea580c 52%, #fb923c 100%);
 }
 
-/* Sichqoncha bilan 3D egiladigan tashqi qobiq */
 .mentor-tilt-shell {
     position: relative;
     width: 100%;
@@ -410,67 +486,6 @@ html.dark .theme-slate  { background: linear-gradient(120deg, #111827 0%, #33415
     transition: transform 0.22s ease-out;
 }
 
-/* Aylanuvchi neon hoshiya */
-.mentor-neon-border {
-    position: absolute;
-    inset: -3px;
-    border-radius: 28px;
-    background: conic-gradient(
-        from var(--mentor-angle),
-        transparent 0%,
-        var(--m-accent) 18%,
-        var(--m-accent-2) 32%,
-        transparent 50%,
-        var(--m-accent) 76%,
-        transparent 100%
-    );
-    opacity: 0;
-    filter: blur(1px);
-    transition: opacity 0.35s ease;
-    pointer-events: none;
-    z-index: 0;
-    animation: mentorNeonSpin 3.6s linear infinite;
-}
-
-.mentor-flip-card:hover .mentor-neon-border,
-.mentor-flip-card:focus-visible .mentor-neon-border,
-.mentor-flip-card.is-flipped .mentor-neon-border {
-    opacity: 0.9;
-}
-
-@keyframes mentorNeonSpin {
-    to {
-        --mentor-angle: 360deg;
-    }
-}
-
-/* Bosilgandagi to'lqinli chaqnash (burst) */
-.mentor-burst {
-    position: absolute;
-    inset: 0;
-    border-radius: 26px;
-    border: 2px solid var(--m-accent-2);
-    opacity: 0;
-    pointer-events: none;
-    z-index: 0;
-}
-
-.mentor-flip-card.is-bursting .mentor-burst {
-    animation: mentorBurstRing 0.65s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-@keyframes mentorBurstRing {
-    0% {
-        transform: scale(0.95);
-        opacity: 0.85;
-    }
-    100% {
-        transform: scale(1.12);
-        opacity: 0;
-    }
-}
-
-/* Prujinali 3D aylanish (Spring Flip) */
 .mentor-flip-inner {
     position: relative;
     z-index: 1;
@@ -497,22 +512,24 @@ html.dark .theme-slate  { background: linear-gradient(120deg, #111827 0%, #33415
     box-shadow: 0 14px 32px rgba(15, 23, 42, 0.14);
 }
 
-/* Old tomoni */
 .mentor-flip-front {
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
     background: var(--m-front-bg);
     border: 1px solid rgba(255, 255, 255, 0.16);
-}
-
-/* Old tomoni faqat ochiq paytda, orqa tomoni faqat aylanganda bosilsin */
-.mentor-flip-front {
     pointer-events: auto;
     z-index: 2;
 }
 
 .mentor-flip-back {
+    transform: rotateY(180deg);
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-top: 5px solid var(--m-accent);
+    padding: 26px;
+    display: flex;
+    flex-direction: column;
     pointer-events: none;
     z-index: 1;
 }
@@ -525,31 +542,6 @@ html.dark .theme-slate  { background: linear-gradient(120deg, #111827 0%, #33415
 .mentor-flip-card.is-flipped .mentor-flip-back {
     pointer-events: auto;
     z-index: 2;
-}
-
-.mentor-back-socials a {
-    position: relative;
-    z-index: 10;
-    cursor: pointer;
-}
-
-/* Sichqoncha harakatiga ergashuvchi yorug'lik shu'lasi (glare) */
-.mentor-glare {
-    position: absolute;
-    inset: 0;
-    z-index: 4;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 0.3s ease;
-    background: radial-gradient(
-        circle 220px at var(--mx, 50%) var(--my, 50%),
-        rgba(255, 255, 255, 0.28),
-        transparent 70%
-    );
-}
-
-.mentor-flip-card:not(.is-flipped):hover .mentor-glare {
-    opacity: 1;
 }
 
 .mentor-photo-area {
@@ -652,18 +644,6 @@ html.dark .theme-slate  { background: linear-gradient(120deg, #111827 0%, #33415
     color: #ffffff;
 }
 
-/* Orqa tomoni */
-.mentor-flip-back {
-    transform: rotateY(180deg);
-    background-color: var(--card-bg);
-    border: 1px solid var(--border-color);
-    border-top: 5px solid var(--m-accent);
-    padding: 26px;
-    display: flex;
-    flex-direction: column;
-}
-
-/* Orqa tomondagi elementlarning ketma-ket chiqish animatsiyasi */
 .mentor-flip-back .m-stagger {
     opacity: 0;
     transform: translateY(14px);
@@ -777,6 +757,9 @@ html.dark .theme-slate  { background: linear-gradient(120deg, #111827 0%, #33415
 }
 
 .mentor-back-socials a {
+    position: relative;
+    z-index: 10;
+    cursor: pointer;
     width: 38px;
     height: 38px;
     border-radius: 12px;
@@ -795,6 +778,7 @@ html.dark .theme-slate  { background: linear-gradient(120deg, #111827 0%, #33415
     transform: translateY(-3px);
 }
 
+/* Testimonials */
 .testimonial-card { position: relative; z-index: 1; }
 .quote-icon { position: absolute; top: 20px; right: 20px; font-size: 4rem; color: var(--border-color); opacity: 0.3; z-index: -1; transition: transform 0.3s; }
 .testimonial-card:hover .quote-icon { transform: scale(1.1); }
@@ -804,6 +788,7 @@ html.dark .theme-slate  { background: linear-gradient(120deg, #111827 0%, #33415
 .avatar { width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.25rem; }
 .user-info span { font-size: 0.75rem; color: var(--primary); }
 
+/* Contact */
 .contact-wrapper { background-color: var(--bg-secondary); border-radius: 24px; overflow: hidden; box-shadow: var(--shadow-hover); display: grid; }
 @media (min-width: 992px) { .contact-wrapper { grid-template-columns: 1fr 1fr; } }
 .contact-info { background-color: var(--primary); color: #fff; padding: 40px; }
@@ -839,19 +824,21 @@ html.dark .theme-slate  { background: linear-gradient(120deg, #111827 0%, #33415
     padding: 12px 14px; border-radius: 10px; font-size: 0.9rem; margin-bottom: 10px;
 }
 
+/* Footer */
 .footer { background-color: #111827; color: #fff; padding: 40px 0; border-top: 1px solid #374151; }
 .footer-logo { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 12px; }
-.footer-logo img { height: 32px; filter: brightness(0) invert(1) opacity(0.8); border-radius: 50%;  }
+.footer-logo img { height: 32px; filter: brightness(0) invert(1) opacity(0.8); border-radius: 50%; }
 .footer-logo span { font-weight: 700; font-size: 1.25rem; color: #d1d5db; }
 .footer-branches { color: #d1d5db; font-size: 0.9rem; margin-bottom: 8px; }
 .footer p { color: #9ca3af; font-size: 0.875rem; }
 .footer-admin-link { color: #9ca3af; text-decoration: none; transition: color 0.2s; }
 .footer-admin-link:hover { color: #fff; text-decoration: underline; }
 
+/* Modal */
 .modal {
     position: fixed; top: 0; left: 0; width: 100%; height: 100%;
     background-color: rgba(0, 0, 0, 0.6); backdrop-filter: blur(4px);
-    z-index: 100; display: flex; align-items: center; justify-content: center; padding: 20px;
+    z-index: 110; display: flex; align-items: center; justify-content: center; padding: 20px;
 }
 .modal.hidden { display: none !important; }
 .modal-content {
