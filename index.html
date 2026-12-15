@@ -149,117 +149,94 @@
       </div>
     </section>
 
-    <!-- Branches Section -->
+    <!-- Branches / Locations Section -->
     <section id="branches" class="section">
       <div class="container">
-        <div class="section-header">
-          <h2>Bizning Filiallar</h2>
-          <p>
-            Sizga qulay bo'lgan filialni tanlang va zamonaviy kasblarni
-            o'rganishni bugunoq boshlang
-          </p>
+        <div class="locations-header">
+          <h2>Bizning manzillar</h2>
+          <div class="branch-picker">
+            <label for="branch-location-select">Filialni tanlang</label>
+            <div class="branch-select-wrap">
+              <select id="branch-location-select" class="branch-select-modern">
+                <option value="yakkabog" selected>Yakkabog' filiali</option>
+                <option value="chiroqchi">Chiroqchi filiali</option>
+              </select>
+              <i class="fas fa-chevron-down"></i>
+            </div>
+          </div>
         </div>
 
-        <div class="grid grid-2">
-          <!-- Branch 1: Yakkabog' -->
-          <div class="card branch-card border-top-primary">
-            <div class="branch-badge">1-filial</div>
-            <h3>
-              <i class="fas fa-location-dot text-primary"></i> Yakkabog' filiali
-            </h3>
-            <p class="text-muted mb-15">
-              Qashqadaryo viloyati, Yakkabog' tumani
-            </p>
-
-            <div class="branch-meta">
-              <div>
-                <i class="fas fa-phone-alt text-primary"></i>
-                <a href="tel:+998333360300">+998 33 336 03 00</a>
-              </div>
-              <div>
-                <i class="fab fa-instagram text-primary"></i>
-                <a
-                  href="https://www.instagram.com/tba_uz?utm_source=ig_web_button_share_sheet&knvt=ZDNlZDc0MzIxNw=="
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >@tba_uz</a
-                >
-              </div>
-              <div>
-                <i class="fas fa-map-marked-alt text-primary"></i>
-                <a
-                  href="https://goo.gl/maps/rWgKPMfxzKSNpP6L9"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >Google Maps orqali ochish</a
-                >
-              </div>
-            </div>
-
-            <div class="branch-courses">
-              <span class="course-tag">Dasturlash</span>
-              <span class="course-tag">Flutter</span>
-              <span class="course-tag">Robototexnika</span>
-            </div>
-
-            <button
-              type="button"
-              class="btn btn-primary btn-block select-branch-btn"
-              data-branch="yakkabog"
-            >
-              Yakkabog' filialiga yozilish
-            </button>
+        <div class="locations-layout">
+          <!-- Chap tomon: Katta xarita -->
+          <div class="location-map-card">
+            <iframe
+              id="location-map-iframe"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1141.2291079549323!2d66.69380555!3d38.97619445!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzjCsDU4JzM0LjMiTiA2NsKwNDEnMzcuNyJF!5e0!3m2!1sen!2s!4v1690000000000!5m2!1sen!2s"
+              width="100%"
+              height="100%"
+              style="border: 0"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
           </div>
 
-          <!-- Branch 2: Chiroqchi -->
-          <div class="card branch-card border-top-cyan">
-            <div class="branch-badge badge-cyan">2-filial</div>
-            <h3>
-              <i class="fas fa-location-dot text-cyan"></i> Chiroqchi filiali
-            </h3>
-            <p class="text-muted mb-15">
-              Qashqadaryo viloyati, Chiroqchi tumani (IT-Center)
-            </p>
+          <!-- O'ng tomon: Filial ma'lumotlari kartasi -->
+          <div class="location-info-card">
+            <h3 id="loc-title">Yakkabog' filiali</h3>
 
-            <div class="branch-meta">
-              <div>
-                <i class="fas fa-phone-alt text-cyan"></i>
-                <a href="tel:+998874500300">+998 87 450 03 00</a>
-              </div>
-              <div>
-                <i class="fab fa-instagram text-cyan"></i>
-                <a
-                  href="https://www.instagram.com/tba_chiroqchi?gwpx=MWRjamVhOXFma3BiOQ=="
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >@tba_chiroqchi</a
-                >
-              </div>
-              <div>
-                <i class="fas fa-map-marked-alt text-cyan"></i>
-                <a
-                  href="https://maps.app.goo.gl/4pLET4BqtkeFxiWS9"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >Google Maps orqali ochish</a
-                >
-              </div>
+            <div class="location-row">
+              <span class="location-label">Manzil</span>
+              <p id="loc-address" class="location-value">
+                Qashqadaryo viloyati, Yakkabog' tumani
+              </p>
             </div>
 
-            <div class="branch-courses">
-              <span class="course-tag tag-cyan">Dasturlash</span>
-              <span class="course-tag tag-cyan">AI (Sun'iy intellekt)</span>
-              <span class="course-tag tag-cyan">SMM</span>
-              <span class="course-tag tag-cyan">Ingliz tili</span>
+            <div class="location-row">
+              <span class="location-label">Mo'ljal</span>
+              <p id="loc-landmark" class="location-value">
+                Yakkabog' tumani markazi, IT-Center binosi
+              </p>
             </div>
 
-            <button
-              type="button"
-              class="btn btn-cyan btn-block select-branch-btn"
-              data-branch="chiroqchi"
-            >
-              Chiroqchi filialiga yozilish
-            </button>
+            <div class="location-row">
+              <span class="location-label">Ish vaqti</span>
+              <p class="location-value location-icon-row">
+                <i class="fas fa-clock"></i>
+                <span id="loc-hours">09:00 - 19:00</span>
+              </p>
+            </div>
+
+            <div class="location-row">
+              <span class="location-label">Telefon</span>
+              <a id="loc-phone" href="tel:+998333360300" class="location-phone">
+                <i class="fas fa-phone-alt"></i>
+                <span>+998 33 336 03 00</span>
+              </a>
+            </div>
+
+            <div class="location-footer-links">
+              <a
+                id="loc-instagram"
+                href="https://www.instagram.com/tba_uz?utm_source=ig_web_button_share_sheet&knvt=ZDNlZDc0MzIxNw=="
+                target="_blank"
+                rel="noopener noreferrer"
+                class="location-chip"
+              >
+                <i class="fab fa-instagram"></i>
+                <span id="loc-instagram-text">@tba_uz</span>
+              </a>
+              <a
+                id="loc-map-link"
+                href="https://goo.gl/maps/rWgKPMfxzKSNpP6L9"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="location-chip"
+              >
+                <i class="fas fa-map-marked-alt"></i>
+                <span>Xaritada ochish</span>
+              </a>
+            </div>
           </div>
         </div>
       </div>
@@ -370,6 +347,23 @@
             </div>
           </div>
 
+          <!-- Kiberxavfsizlik -->
+          <div class="course-card-modern theme-cyber" data-branches="yakkabog chiroqchi">
+            <div class="course-info">
+              <h3>Kiberxavfsizlik</h3>
+              <p class="course-duration">3 kun 2 soat / 10 oy</p>
+              <div class="branch-pills-left">
+                <span class="pill-glass">Yakkabog'</span>
+                <span class="pill-glass">Chiroqchi</span>
+              </div>
+            </div>
+            <div class="course-visual">
+              <div class="visual-badge">
+                <i class="fas fa-shield-halved"></i>
+              </div>
+            </div>
+          </div>
+
           <!-- 6. Ingliz tili -->
           <div class="course-card-modern theme-slate" data-branches="chiroqchi">
             <div class="course-info">
@@ -395,14 +389,18 @@
         <div class="section-header">
           <h2>Bizning Mentorlar</h2>
           <p>Mentor haqida batafsil ma'lumot olish uchun karta ustiga bosing</p>
+          <span id="mentors-branch-badge" class="mentors-branch-badge">
+            <i class="fas fa-location-dot"></i> Yakkabog' filiali mentorlari
+          </span>
         </div>
 
-        <div class="mentors-flip-grid">
-          <!-- Mentor 1 -->
-          <div class="mentor-flip-card mentor-theme-blue" tabindex="0" role="button" aria-pressed="false">
+        <div class="mentors-flip-grid" id="mentors-grid">
+          <!-- ===== YAKKABOG' FILIALI MENTORLARI ===== -->
+
+          <!-- Mentor 1 (Yakkabog') -->
+          <div class="mentor-flip-card mentor-theme-blue" data-branch="yakkabog" tabindex="0" role="button" aria-pressed="false">
             <div class="mentor-tilt-shell">
               <div class="mentor-flip-inner">
-                <!-- Old tomoni -->
                 <div class="mentor-flip-front">
                   <div class="mentor-photo-area">
                     <img
@@ -421,7 +419,6 @@
                   </div>
                 </div>
 
-                <!-- Orqa tomoni -->
                 <div class="mentor-flip-back">
                   <div class="mentor-back-top m-stagger">
                     <div>
@@ -430,44 +427,33 @@
                     </div>
                     <span class="flip-close-icon" title="Orqaga"><i class="fas fa-rotate-left"></i></span>
                   </div>
-
                   <div class="mentor-exp-row m-stagger">
                     <span><i class="fas fa-briefcase"></i> 1+ yil tajriba</span>
                     <span><i class="fas fa-location-dot"></i> Yakkabog'</span>
                   </div>
-
                   <p class="mentor-back-bio m-stagger">
                     1 yillik tajribaga ega mentor. Html, Css, JavaScript bo'yicha ekspert, o'quvchilarga real loyihalar asosida dars beradi.
                   </p>
-
                   <div class="mentor-back-skills m-stagger">
                     <span>Html</span>
                     <span>Css</span>
                     <span>Scss</span>
                     <span>JavaScript</span>
                   </div>
-
                   <div class="mentor-back-socials m-stagger">
-                    <a href="https://t.me/imyuldoshev" target="_blank" rel="noopener noreferrer" aria-label="Telegram">
-                      <i class="fab fa-telegram-plane"></i>
-                    </a>
-                    <a href="https://instagram.com/imyuldoshev" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-                      <i class="fab fa-instagram"></i>
-                    </a>
-                    <a href="https://github.com/imyuldoshev" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-                      <i class="fab fa-github"></i>
-                    </a>
+                    <a href="https://t.me/imyuldoshev" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><i class="fab fa-telegram-plane"></i></a>
+                    <a href="https://instagram.com/imyuldoshev" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://github.com/imyuldoshev" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
                   </div>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- Mentor 2 -->
-          <div class="mentor-flip-card mentor-theme-cyan" tabindex="0" role="button" aria-pressed="false">
+          <!-- Mentor 2 (Yakkabog') -->
+          <div class="mentor-flip-card mentor-theme-cyan" data-branch="yakkabog" tabindex="0" role="button" aria-pressed="false">
             <div class="mentor-tilt-shell">
               <div class="mentor-flip-inner">
-                <!-- Old tomoni -->
                 <div class="mentor-flip-front">
                   <div class="mentor-photo-area">
                     <img
@@ -486,7 +472,6 @@
                   </div>
                 </div>
 
-                <!-- Orqa tomoni -->
                 <div class="mentor-flip-back">
                   <div class="mentor-back-top m-stagger">
                     <div>
@@ -495,44 +480,33 @@
                     </div>
                     <span class="flip-close-icon" title="Orqaga"><i class="fas fa-rotate-left"></i></span>
                   </div>
-
                   <div class="mentor-exp-row m-stagger">
                     <span><i class="fas fa-briefcase"></i> 3+ yil tajriba</span>
                     <span><i class="fas fa-location-dot"></i> Yakkabog'</span>
                   </div>
-
                   <p class="mentor-back-bio m-stagger">
                     O'nlab muvaffaqiyatli iOS va Android mobil ilovalar muallifi. 3 yillik pedagogik tajribaga ega.
                   </p>
-
                   <div class="mentor-back-skills m-stagger">
                     <span>Flutter</span>
                     <span>Dart</span>
                     <span>Firebase</span>
                     <span>REST API</span>
                   </div>
-
                   <div class="mentor-back-socials m-stagger">
-                    <a href="https://t.me/username" target="_blank" rel="noopener noreferrer" aria-label="Telegram">
-                      <i class="fab fa-telegram-plane"></i>
-                    </a>
-                    <a href="https://instagram.com/username" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-                      <i class="fab fa-instagram"></i>
-                    </a>
-                    <a href="https://github.com/username" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-                      <i class="fab fa-github"></i>
-                    </a>
+                    <a href="https://t.me/username" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><i class="fab fa-telegram-plane"></i></a>
+                    <a href="https://instagram.com/username" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://github.com/username" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
                   </div>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- Mentor 3 -->
-          <div class="mentor-flip-card mentor-theme-orange" tabindex="0" role="button" aria-pressed="false">
+          <!-- Mentor 3 (Yakkabog') -->
+          <div class="mentor-flip-card mentor-theme-orange" data-branch="yakkabog" tabindex="0" role="button" aria-pressed="false">
             <div class="mentor-tilt-shell">
               <div class="mentor-flip-inner">
-                <!-- Old tomoni -->
                 <div class="mentor-flip-front">
                   <div class="mentor-photo-area">
                     <img
@@ -551,7 +525,6 @@
                   </div>
                 </div>
 
-                <!-- Orqa tomoni -->
                 <div class="mentor-flip-back">
                   <div class="mentor-back-top m-stagger">
                     <div>
@@ -560,33 +533,181 @@
                     </div>
                     <span class="flip-close-icon" title="Orqaga"><i class="fas fa-rotate-left"></i></span>
                   </div>
-
                   <div class="mentor-exp-row m-stagger">
                     <span><i class="fas fa-briefcase"></i> 4+ yil tajriba</span>
                     <span><i class="fas fa-location-dot"></i> Yakkabog'</span>
                   </div>
-
                   <p class="mentor-back-bio m-stagger">
                     Xalqaro robototexnika musobaqalari g'olibi. Arduino, elektronika va aqlli IoT qurilmalar bo'yicha mutaxassis.
                   </p>
-
                   <div class="mentor-back-skills m-stagger">
                     <span>Arduino</span>
                     <span>C++</span>
                     <span>Raspberry Pi</span>
                     <span>IoT</span>
                   </div>
-
                   <div class="mentor-back-socials m-stagger">
-                    <a href="https://t.me/username" target="_blank" rel="noopener noreferrer" aria-label="Telegram">
-                      <i class="fab fa-telegram-plane"></i>
-                    </a>
-                    <a href="https://instagram.com/username" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-                      <i class="fab fa-instagram"></i>
-                    </a>
-                    <a href="https://github.com/username" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-                      <i class="fab fa-github"></i>
-                    </a>
+                    <a href="https://t.me/username" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><i class="fab fa-telegram-plane"></i></a>
+                    <a href="https://instagram.com/username" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://github.com/username" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ===== CHIROQCHI FILIALI MENTORLARI ===== -->
+
+          <!-- Mentor 4 (Chiroqchi) -->
+          <div class="mentor-flip-card mentor-theme-blue hidden" data-branch="chiroqchi" tabindex="0" role="button" aria-pressed="false">
+            <div class="mentor-tilt-shell">
+              <div class="mentor-flip-inner">
+                <div class="mentor-flip-front">
+                  <div class="mentor-photo-area">
+                    <img
+                      src="pic/chiroqchi-mentor1.jpg"
+                      alt="Chiroqchi AI Mentori"
+                      onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                    />
+                    <div class="mentor-photo-fallback">
+                      <i class="fas fa-brain"></i>
+                    </div>
+                  </div>
+                  <span class="flip-hint"><i class="fas fa-rotate"></i> Batafsil</span>
+                  <div class="mentor-front-overlay">
+                    <span class="mentor-subject-tag">Sun'iy intellekt (AI)</span>
+                    <h3>Jasur Rahimov</h3>
+                  </div>
+                </div>
+
+                <div class="mentor-flip-back">
+                  <div class="mentor-back-top m-stagger">
+                    <div>
+                      <h3>Jasur Rahimov</h3>
+                      <span class="mentor-back-role">AI &amp; Dasturlash Mentori</span>
+                    </div>
+                    <span class="flip-close-icon" title="Orqaga"><i class="fas fa-rotate-left"></i></span>
+                  </div>
+                  <div class="mentor-exp-row m-stagger">
+                    <span><i class="fas fa-briefcase"></i> 3+ yil tajriba</span>
+                    <span><i class="fas fa-location-dot"></i> Chiroqchi</span>
+                  </div>
+                  <p class="mentor-back-bio m-stagger">
+                    Sun'iy intellekt vositalari, prompt muhandisligi va zamonaviy web dasturlash bo'yicha amaliy ustoz.
+                  </p>
+                  <div class="mentor-back-skills m-stagger">
+                    <span>AI Tools</span>
+                    <span>Python</span>
+                    <span>Automation</span>
+                  </div>
+                  <div class="mentor-back-socials m-stagger">
+                    <a href="https://t.me/username" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><i class="fab fa-telegram-plane"></i></a>
+                    <a href="https://instagram.com/username" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://github.com/username" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mentor 5 (Chiroqchi) -->
+          <div class="mentor-flip-card mentor-theme-cyan hidden" data-branch="chiroqchi" tabindex="0" role="button" aria-pressed="false">
+            <div class="mentor-tilt-shell">
+              <div class="mentor-flip-inner">
+                <div class="mentor-flip-front">
+                  <div class="mentor-photo-area">
+                    <img
+                      src="pic/chiroqchi-mentor2.jpg"
+                      alt="Chiroqchi SMM Mentori"
+                      onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                    />
+                    <div class="mentor-photo-fallback">
+                      <i class="fas fa-bullhorn"></i>
+                    </div>
+                  </div>
+                  <span class="flip-hint"><i class="fas fa-rotate"></i> Batafsil</span>
+                  <div class="mentor-front-overlay">
+                    <span class="mentor-subject-tag">SMM &amp; Marketing</span>
+                    <h3>Madina Rustamova</h3>
+                  </div>
+                </div>
+
+                <div class="mentor-flip-back">
+                  <div class="mentor-back-top m-stagger">
+                    <div>
+                      <h3>Madina Rustamova</h3>
+                      <span class="mentor-back-role">SMM Mutaxassisi</span>
+                    </div>
+                    <span class="flip-close-icon" title="Orqaga"><i class="fas fa-rotate-left"></i></span>
+                  </div>
+                  <div class="mentor-exp-row m-stagger">
+                    <span><i class="fas fa-briefcase"></i> 2+ yil tajriba</span>
+                    <span><i class="fas fa-location-dot"></i> Chiroqchi</span>
+                  </div>
+                  <p class="mentor-back-bio m-stagger">
+                    Ijtimoiy tarmoqlarda brendlarni rivojlantirish, kontent strategiya va target reklama bo'yicha mentor.
+                  </p>
+                  <div class="mentor-back-skills m-stagger">
+                    <span>SMM</span>
+                    <span>Targeting</span>
+                    <span>Mobilografiya</span>
+                  </div>
+                  <div class="mentor-back-socials m-stagger">
+                    <a href="https://t.me/username" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><i class="fab fa-telegram-plane"></i></a>
+                    <a href="https://instagram.com/username" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://github.com/username" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mentor 6 (Chiroqchi) -->
+          <div class="mentor-flip-card mentor-theme-orange hidden" data-branch="chiroqchi" tabindex="0" role="button" aria-pressed="false">
+            <div class="mentor-tilt-shell">
+              <div class="mentor-flip-inner">
+                <div class="mentor-flip-front">
+                  <div class="mentor-photo-area">
+                    <img
+                      src="pic/chiroqchi-mentor3.jpg"
+                      alt="Chiroqchi Ingliz tili Mentori"
+                      onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                    />
+                    <div class="mentor-photo-fallback">
+                      <i class="fas fa-language"></i>
+                    </div>
+                  </div>
+                  <span class="flip-hint"><i class="fas fa-rotate"></i> Batafsil</span>
+                  <div class="mentor-front-overlay">
+                    <span class="mentor-subject-tag">Ingliz tili</span>
+                    <h3>Aziza Karimova</h3>
+                  </div>
+                </div>
+
+                <div class="mentor-flip-back">
+                  <div class="mentor-back-top m-stagger">
+                    <div>
+                      <h3>Aziza Karimova</h3>
+                      <span class="mentor-back-role">Ingliz tili o'qituvchisi</span>
+                    </div>
+                    <span class="flip-close-icon" title="Orqaga"><i class="fas fa-rotate-left"></i></span>
+                  </div>
+                  <div class="mentor-exp-row m-stagger">
+                    <span><i class="fas fa-briefcase"></i> 4+ yil tajriba</span>
+                    <span><i class="fas fa-location-dot"></i> Chiroqchi</span>
+                  </div>
+                  <p class="mentor-back-bio m-stagger">
+                    General English va IT sohasiga moslashtirilgan ingliz tili darslari bo'yicha tajribali ustoz.
+                  </p>
+                  <div class="mentor-back-skills m-stagger">
+                    <span>General English</span>
+                    <span>IT English</span>
+                    <span>Speaking</span>
+                  </div>
+                  <div class="mentor-back-socials m-stagger">
+                    <a href="https://t.me/username" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><i class="fab fa-telegram-plane"></i></a>
+                    <a href="https://instagram.com/username" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://github.com/username" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
                   </div>
                 </div>
               </div>
@@ -674,8 +795,8 @@
           <div class="contact-info">
             <h2>Biz bilan bog'laning</h2>
             <p>
-              Kerakli filialni tanlab, telefon raqami, Instagram sahifasi va
-              jonli xarita orqali manzilimizni ko'rishingiz mumkin.
+              Kerakli filialni tanlab, telefon raqami, manzil va ijtimoiy
+              tarmoqlarimiz orqali biz bilan bog'lanishingiz mumkin.
             </p>
 
             <div class="branch-tabs">
@@ -765,19 +886,6 @@
                   >
                 </div>
               </div>
-            </div>
-
-            <div class="map-container">
-              <iframe
-                id="branch-map-iframe"
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1141.2291079549323!2d66.69380555!3d38.97619445!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzjCsDU4JzM0LjMiTiA2NsKwNDEnMzcuNyJF!5e0!3m2!1sen!2s!4v1690000000000!5m2!1sen!2s"
-                width="100%"
-                height="100%"
-                style="border: 0"
-                allowfullscreen=""
-                loading="lazy"
-                referrerpolicy="no-referrer-when-downgrade"
-              ></iframe>
             </div>
           </div>
 

@@ -5,6 +5,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const BRANCHES = {
     yakkabog: {
       name: "Yakkabog' filiali",
+      address: "Qashqadaryo viloyati, Yakkabog' tumani",
+      landmark: "Yakkabog' tumani markazi, IT-Center binosi",
+      workHours: "09:00 - 19:00",
       phoneDisplay: "+998 33 336 03 00",
       phoneHref: "tel:+998333360300",
       addressLabel: "Manzil (Yakkabog' tumani)",
@@ -16,12 +19,16 @@ document.addEventListener("DOMContentLoaded", () => {
         "https://www.instagram.com/tba_uz?utm_source=ig_web_button_share_sheet&knvt=ZDNlZDc0MzIxNw==",
       courses: [
         { value: "dasturlash", label: "Dasturlash" },
+        { value: "kiberxavfsizlik", label: "Kiberxavfsizlik" },
         { value: "flutter", label: "Flutter" },
         { value: "robototexnika", label: "Robototexnika" },
       ],
     },
     chiroqchi: {
       name: "Chiroqchi filiali",
+      address: "Qashqadaryo viloyati, Chiroqchi tumani",
+      landmark: "Chiroqchi tumani markazi, IT-Center binosi",
+      workHours: "09:00 - 19:00",
       phoneDisplay: "+998 87 450 03 00",
       phoneHref: "tel:+998874500300",
       addressLabel: "Manzil (Chiroqchi tumani, IT-Center)",
@@ -36,9 +43,35 @@ document.addEventListener("DOMContentLoaded", () => {
         { value: "ai", label: "AI (Sun'iy intellekt)" },
         { value: "smm", label: "SMM" },
         { value: "ingliz-tili", label: "Ingliz tili" },
+        { value: "kiberxavfsizlik", label: "Kiberxavfsizlik" },
       ],
     },
   };
+
+  function escapeHtml(str) {
+    return String(str || "").replace(/[&<>"']/g, (m) => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;",
+    }[m]));
+  }
+
+  function isValidPhone(phone) {
+    if (!/^[+\d\s()-]+$/.test(phone)) return false;
+    const digits = phone.replace(/\D/g, "");
+    return digits.length >= 9 && digits.length <= 15;
+  }
+
+  function getSupabaseHeaders(extra = {}) {
+    const key = (CONFIG.supabaseAnonKey || "").trim();
+    const headers = { apikey: key, ...extra };
+    if (key.startsWith("eyJ")) {
+      headers["Authorization"] = `Bearer ${key}`;
+    }
+    return headers;
+  }
 
   // --- Dark Mode ---
   const themeToggleBtns = [
@@ -155,29 +188,26 @@ document.addEventListener("DOMContentLoaded", () => {
   const phoneLabel = document.getElementById("branch-phone-label");
   const phoneLink = document.getElementById("branch-phone-link");
   const addressLabel = document.getElementById("branch-address-label");
-  const mapLink = document.getElementById("branch-map-link");
-  const mapIframe = document.getElementById("branch-map-iframe");
   const instagramLabel = document.getElementById("branch-instagram-label");
   const instagramLink = document.getElementById("branch-instagram-link");
   const branchSelect = document.getElementById("branch-select");
   const courseSelect = document.getElementById("course-select");
 
-  function switchContactBranch(branchKey) {
-    const data = BRANCHES[branchKey];
-    if (!data) return;
-    branchTabBtns.forEach((b) =>
-      b.classList.toggle("active", b.dataset.mapBranch === branchKey),
-    );
-    phoneLabel.textContent = `Telefon raqam (${data.name})`;
-    phoneLink.textContent = data.phoneDisplay;
-    phoneLink.href = data.phoneHref;
-    addressLabel.textContent = data.addressLabel;
-    mapLink.href = data.mapLink;
-    mapIframe.src = data.mapEmbed;
-    instagramLabel.textContent = `Instagram sahifa (${data.name})`;
-    instagramLink.textContent = data.instagramHandle;
-    instagramLink.href = data.instagramHref;
-  }
+function switchContactBranch(branchKey) {
+  const data = BRANCHES[branchKey];
+  if (!data) return;
+  branchTabBtns.forEach((b) =>
+    b.classList.toggle("active", b.dataset.mapBranch === branchKey),
+  );
+  phoneLabel.textContent = `Telefon raqam (${data.name})`;
+  phoneLink.textContent = data.phoneDisplay;
+  phoneLink.href = data.phoneHref;
+  addressLabel.textContent = data.addressLabel;
+  mapLink.href = data.mapLink;
+  instagramLabel.textContent = `Instagram sahifa (${data.name})`;
+  instagramLink.textContent = data.instagramHandle;
+  instagramLink.href = data.instagramHref;
+}
 
   function populateCourses(branchKey) {
     const data = BRANCHES[branchKey];
@@ -227,8 +257,8 @@ document.addEventListener("DOMContentLoaded", () => {
   function isSupabaseEnabled() {
     return Boolean(
       CONFIG.supabaseUrl &&
-      CONFIG.supabaseAnonKey &&
-      CONFIG.supabaseUrl.startsWith("http"),
+        CONFIG.supabaseAnonKey &&
+        CONFIG.supabaseUrl.startsWith("http"),
     );
   }
 
@@ -239,11 +269,10 @@ document.addEventListener("DOMContentLoaded", () => {
         `${CONFIG.supabaseUrl.replace(/\/$/, "")}/rest/v1/${table}`,
         {
           method: "POST",
-          headers: {
+          headers: getSupabaseHeaders({
             "Content-Type": "application/json",
-            apikey: CONFIG.supabaseAnonKey,
             Prefer: "return=minimal",
-          },
+          }),
           body: JSON.stringify({
             name: lead.name,
             phone: lead.phone,
@@ -285,10 +314,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const text = [
       "🎓 <b>Yangi ariza — TechBridge</b>",
-      `📍 <b>Filial:</b> ${lead.branch_name}`,
-      `📚 <b>Kurs:</b> ${lead.course_name}`,
-      `👤 <b>Ism:</b> ${lead.name}`,
-      `📞 <b>Telefon:</b> ${lead.phone}`,
+      `📍 <b>Filial:</b> ${escapeHtml(lead.branch_name)}`,
+      `📚 <b>Kurs:</b> ${escapeHtml(lead.course_name)}`,
+      `👤 <b>Ism:</b> ${escapeHtml(lead.name)}`,
+      `📞 <b>Telefon:</b> ${escapeHtml(lead.phone)}`,
     ].join("\n");
 
     try {
@@ -312,6 +341,12 @@ document.addEventListener("DOMContentLoaded", () => {
   const modalMessage = document.getElementById("modal-message");
   const closeModalBtn = document.getElementById("close-modal");
 
+  function showFormError(msg) {
+    if (!formError) return;
+    formError.textContent = msg;
+    formError.classList.remove("hidden");
+  }
+
   if (contactForm && successModal) {
     contactForm.addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -320,15 +355,36 @@ document.addEventListener("DOMContentLoaded", () => {
         formError.textContent = "";
       }
 
+      const name = studentNameInput.value.trim();
+      const phone = studentPhoneInput.value.trim();
       const branchKey = branchSelect.value;
+
+      if (name.length < 2) {
+        showFormError("Iltimos, ism familiyangizni to'liq kiriting.");
+        studentNameInput.focus();
+        return;
+      }
+
+      if (!isValidPhone(phone)) {
+        showFormError("Iltimos, telefon raqamingizni to'g'ri kiriting (masalan: +998 90 123 45 67).");
+        studentPhoneInput.focus();
+        return;
+      }
+
+      if (!courseSelect.value) {
+        showFormError("Iltimos, o'qimoqchi bo'lgan kursingizni tanlang.");
+        courseSelect.focus();
+        return;
+      }
+
       const branchName = BRANCHES[branchKey]?.name || "TechBridge";
       const courseName =
         courseSelect.options[courseSelect.selectedIndex]?.text ||
         courseSelect.value;
 
       const lead = {
-        name: studentNameInput.value.trim(),
-        phone: studentPhoneInput.value.trim(),
+        name,
+        phone,
         branch_key: branchKey,
         branch_name: branchName,
         course_name: courseName,
@@ -351,11 +407,9 @@ document.addEventListener("DOMContentLoaded", () => {
         populateCourses(branchKey);
       } catch (err) {
         console.error(err);
-        if (formError) {
-          formError.textContent =
-            "Arizani yuborishda xatolik yuz berdi. Iltimos, qayta urinib ko'ring.";
-          formError.classList.remove("hidden");
-        }
+        showFormError(
+          "Arizani yuborishda xatolik yuz berdi. Internet aloqasi yoki baza sozlamalarini tekshirib, qayta urinib ko'ring.",
+        );
       } finally {
         submitBtn.disabled = false;
         submitBtn.textContent = originalText;
@@ -420,5 +474,61 @@ document.addEventListener("DOMContentLoaded", () => {
         toggleFlip();
       }
     });
+
+    // --- Bizning Manzillar + Faqat Mentorlar bo'limini almashtirish ---
+  const locationSelect = document.getElementById("branch-location-select");
+  const locationMapIframe = document.getElementById("location-map-iframe");
+  const locTitle = document.getElementById("loc-title");
+  const locAddress = document.getElementById("loc-address");
+  const locLandmark = document.getElementById("loc-landmark");
+  const locHours = document.getElementById("loc-hours");
+  const locPhone = document.getElementById("loc-phone");
+  const locInstagram = document.getElementById("loc-instagram");
+  const locInstagramText = document.getElementById("loc-instagram-text");
+  const locMapLink = document.getElementById("loc-map-link");
+  const mentorsBranchBadge = document.getElementById("mentors-branch-badge");
+
+  function updateBranchLocationAndMentors(branchKey) {
+    const data = BRANCHES[branchKey];
+    if (!data) return;
+
+    // 1. Manzillar bo'limidagi xarita va ma'lumotlarni yangilash
+    if (locationMapIframe) locationMapIframe.src = data.mapEmbed;
+    if (locTitle) locTitle.textContent = data.name;
+    if (locAddress) locAddress.textContent = data.address;
+    if (locLandmark) locLandmark.textContent = data.landmark;
+    if (locHours) locHours.textContent = data.workHours;
+    if (locPhone) {
+      locPhone.href = data.phoneHref;
+      const phoneSpan = locPhone.querySelector("span");
+      if (phoneSpan) phoneSpan.textContent = data.phoneDisplay;
+    }
+    if (locInstagram) locInstagram.href = data.instagramHref;
+    if (locInstagramText) locInstagramText.textContent = data.instagramHandle;
+    if (locMapLink) locMapLink.href = data.mapLink;
+
+    // 2. Faqat Mentorlar bo'limini tanlangan filialga o'tkazish
+    mentorFlipCards.forEach((card) => {
+      const cardBranch = card.dataset.branch || "yakkabog";
+      const isMatch = cardBranch === branchKey;
+      card.classList.toggle("hidden", !isMatch);
+      // Boshqa filialga o'tganda ochiq qolgan kartani old tomoniga qaytarish
+      if (!isMatch) {
+        card.classList.remove("is-flipped");
+        card.setAttribute("aria-pressed", "false");
+      }
+    });
+
+    if (mentorsBranchBadge) {
+      mentorsBranchBadge.innerHTML = `<i class="fas fa-location-dot"></i> ${data.name} mentorlari`;
+    }
+  }
+
+  if (locationSelect) {
+    updateBranchLocationAndMentors(locationSelect.value);
+    locationSelect.addEventListener("change", (e) => {
+      updateBranchLocationAndMentors(e.target.value);
+    });
+  }
   });
 });
