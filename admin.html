@@ -3,8 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
     <title>Admin Panel — TechBridge</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <link rel="stylesheet" href="admin.css">
     <link rel="icon" href="pic/logo.jpg">
 </head>
@@ -20,15 +21,15 @@
             </div>
             <form id="login-form">
                 <div class="form-group">
-                    <label for="admin-login">Login</label>
-                    <input id="admin-login" type="text" class="form-control" placeholder="admin" required>
+                    <label for="admin-email">Email</label>
+                    <input id="admin-email" type="email" class="form-control" placeholder="admin@techbridge.uz" autocomplete="email" required>
                 </div>
                 <div class="form-group">
                     <label for="admin-password">Parol</label>
-                    <input id="admin-password" type="password" class="form-control" placeholder="••••••••" required>
+                    <input id="admin-password" type="password" class="form-control" placeholder="••••••••" autocomplete="current-password" required>
                 </div>
-                <p id="login-error" class="error-text hidden">Login yoki parol noto'g'ri!</p>
-                <button type="submit" class="btn btn-primary btn-block">Kirish</button>
+                <p id="login-error" class="error-text hidden">Email yoki parol noto'g'ri!</p>
+                <button id="login-submit-btn" type="submit" class="btn btn-primary btn-block">Kirish</button>
             </form>
             <a href="index.html" class="back-link"><i class="fas fa-arrow-left"></i> Asosiy saytga qaytish</a>
         </div>
@@ -41,7 +42,7 @@
                 <img src="pic/logo.jpg" alt="Logo" class="topbar-logo">
                 <div>
                     <h2>TechBridge Admin</h2>
-                    <span id="storage-mode-badge" class="mode-badge">Lokal rejim</span>
+                    <span id="storage-mode-badge" class="mode-badge">Supabase Auth</span>
                 </div>
             </div>
             <div class="topbar-right">
@@ -54,6 +55,12 @@
         </header>
 
         <main class="main-content">
+            <!-- Error Alert -->
+            <div id="admin-error" class="admin-error hidden" role="alert">
+                <i class="fas fa-circle-exclamation"></i>
+                <span id="admin-error-text"></span>
+            </div>
+
             <!-- Stats Cards -->
             <section class="stats-grid">
                 <div class="stat-card">
@@ -140,4 +147,4 @@
     <script src="config.js"></script>
     <script src="admin.js"></script>
 </body>
-</html>
+</html> 

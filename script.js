@@ -301,30 +301,13 @@ function switchContactBranch(branchKey) {
     }
   }
 
-  // --- Optional Telegram Notification ---
+  // --- Server orqali Telegramga xabar yuborish ---
   async function notifyTelegramIfConfigured(lead) {
-    const token = (CONFIG.telegramBotToken || "").trim();
-    const chatId = (
-      (CONFIG.telegramBranchChatIds &&
-        CONFIG.telegramBranchChatIds[lead.branch_key]) ||
-      CONFIG.telegramDefaultChatId ||
-      ""
-    ).trim();
-    if (!token || !chatId) return;
-
-    const text = [
-      "🎓 <b>Yangi ariza — TechBridge</b>",
-      `📍 <b>Filial:</b> ${escapeHtml(lead.branch_name)}`,
-      `📚 <b>Kurs:</b> ${escapeHtml(lead.course_name)}`,
-      `👤 <b>Ism:</b> ${escapeHtml(lead.name)}`,
-      `📞 <b>Telefon:</b> ${escapeHtml(lead.phone)}`,
-    ].join("\n");
-
     try {
-      await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+      await fetch("/api/notify", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ chat_id: chatId, text, parse_mode: "HTML" }),
+        body: JSON.stringify(lead),
       });
     } catch (err) {
       console.warn("Telegramga yuborilmadi:", err);

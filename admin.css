@@ -189,3 +189,23 @@ tbody tr:hover { background: rgba(37, 99, 235, 0.04); }
 @media (max-width: 640px) {
     .topbar-right .btn span { display: none; }
 }
+
+.status-select option,
+.select-input option {
+    background-color: var(--bg-card);
+    color: var(--text-main);
+}
+
+.admin-error {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 16px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    background: rgba(239, 68, 68, 0.12);
+    border: 1px solid rgba(239, 68, 68, 0.35);
+    color: #ef4444;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
